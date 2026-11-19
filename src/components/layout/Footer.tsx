@@ -1,0 +1,72 @@
+import Link from "next/link";
+import { FacebookLogoIcon, PhoneIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
+import BrandMark from "@/components/ui/BrandMark";
+import type { Dict, Lang } from "@/content";
+import { BRAND, displayPhone, FACEBOOK_URL, telLink, waLink } from "@/lib/site";
+
+export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
+  const home = `/${lang}`;
+  return (
+    <footer id="contact" className="border-t border-line bg-surface">
+      <div className="container-page grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="max-w-sm">
+          <BrandMark />
+          <p className="mt-4 text-ink-soft">{t.footer.tagline}</p>
+          <p className="mt-6 text-sm text-ink-mute">{t.footer.hours}</p>
+        </div>
+
+        <div>
+          <h2 className="font-display text-base font-semibold text-ink">{t.nav.links[4].label}</h2>
+          <ul className="mt-4 grid gap-3 text-ink-soft">
+            <li>
+              <a href={telLink()} className="inline-flex items-center gap-2.5 hover:text-ink">
+                <PhoneIcon className="size-5 text-accent" />
+                <span>
+                  {t.footer.phone}: <span dir="ltr">{displayPhone()}</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="inline-flex items-center gap-2.5 hover:text-ink">
+                <WhatsappLogoIcon className="size-5 text-accent" />
+                <span>
+                  {t.footer.whatsapp}: <span dir="ltr">{displayPhone()}</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={FACEBOOK_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-2.5 hover:text-ink">
+                <FacebookLogoIcon className="size-5 text-accent" />
+                {t.footer.facebook}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="font-display text-base font-semibold text-ink">{t.footer.linksTitle}</h2>
+          <ul className="mt-4 grid gap-3 text-ink-soft">
+            <li>
+              <Link href={`${home}/register`} className="hover:text-ink">
+                {t.nav.register}
+              </Link>
+            </li>
+            {/* Pages not built yet: link home until they exist. */}
+            {t.footer.links.map((label) => (
+              <li key={label}>
+                <Link href={home} className="hover:text-ink">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-line">
+        <p className="container-page py-6 text-sm text-ink-mute">
+          © {new Date().getFullYear()} {BRAND}. {t.footer.rights}
+        </p>
+      </div>
+    </footer>
+  );
+}

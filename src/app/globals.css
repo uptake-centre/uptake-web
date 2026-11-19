@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/*
+  Uptakecentre design tokens
+  - Neutrals: zinc family only. Accent: one deep green, used everywhere.
+  - Shape rule: buttons and chips are full pills, panels are 20px (rounded-panel),
+    inputs are 12px (rounded-field). Nothing else.
+  - Light and dark follow the system setting.
+*/
+
+@theme {
+  --font-sans: var(--font-body), "Noto Sans Bengali", system-ui, sans-serif;
+  --font-display: var(--font-body), "Noto Sans Bengali", system-ui, sans-serif;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+
+  --radius-panel: 20px;
+  --radius-field: 12px;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+  --page: #fafafa;
+  --surface: #ffffff;
+  --sunken: #f2f3f2;
+  --ink: #17191a;
+  --ink-soft: #3f4447;
+  --ink-mute: #63696d;
+  --line: #e3e5e4;
+  --accent: #0b6b4c;
+  --accent-strong: #08573d;
+  --accent-soft: #e6f2ec;
+  --accent-ink: #0a5a40;
+  --on-accent: #fafafa;
+  --danger: #b42318;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0f1211;
+    --surface: #161a19;
+    --sunken: #1c2120;
+    --ink: #f1f3f2;
+    --ink-soft: #c7cdca;
+    --ink-mute: #98a19d;
+    --line: #2a302e;
+    --accent: #3cbf8c;
+    --accent-strong: #5ad1a2;
+    --accent-soft: #15302a;
+    --accent-ink: #7fdcb6;
+    --on-accent: #08130f;
+    --danger: #f97066;
+  }
+}
+
+html {
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Bangla script needs more line height than Latin. */
+:lang(bn) body {
+  line-height: 1.7;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+button,
+[role="button"],
+a {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.7rem 1.4rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.975rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s var(--ease-out-soft),
+      color 0.2s var(--ease-out-soft),
+      border-color 0.2s var(--ease-out-soft),
+      transform 0.15s var(--ease-out-soft);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-strong);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+  }
+  .btn-secondary:hover {
+    border-color: var(--ink-mute);
+  }
+  .btn-quiet {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+  .btn-quiet:hover {
+    background: color-mix(in srgb, var(--accent-soft) 70%, var(--accent) 12%);
+  }
+
+  .section {
+    padding-block: 4.5rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 6.5rem;
+    }
+  }
+
+  .h2 {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  :lang(en) .h2 {
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .lead {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+}

@@ -1,0 +1,80 @@
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+import { Noto_Sans_Bengali } from "next/font/google";
+import "../globals.css";
+import { getDict, isLang, LANGS } from "@/content";
+import { BRAND, SITE_URL } from "@/lib/site";
+import { organizationJsonLd } from "@/lib/seo";
+import Analytics from "@/components/layout/Analytics";
+
+// One variable font for headings and body, Bangla and Latin.
+const noto = Noto_Sans_Bengali({
+  subsets: ["bengali", "latin"],
+  weight: "variable",
+  variable: "--font-body",
+  display: "swap",
+});
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return LANGS.map((lang) => ({ lang }));
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1211" },
+  ],
+};
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  const t = getDict(lang);
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: t.meta.title, template: `%s | ${BRAND}` },
+    description: t.meta.description,
+    keywords: t.meta.keywords,
+    alternates: {
+      canonical: `/${lang}`,
+      languages: { bn: "/bn", en: "/en", "x-default": "/bn" },
+    },
+    openGraph: {
+      type: "website",
+      locale: lang === "bn" ? "bn_BD" : "en_US",
+      url: `/${lang}`,
+      siteName: BRAND,
+      title: t.meta.title,
+      description: t.meta.description,
+    },
+    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
+    robots: { index: true, follow: true },
+    formatDetection: { telephone: false, email: false, address: false },
+  };
+}
+
+export default async function RootLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+
+  return (
+    <html lang={lang} className={noto.variable}>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(lang)) }}
+        />
+        {children}
+        <Analytics />
+      </body>
+    </html>
+  );
+}
