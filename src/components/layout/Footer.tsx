@@ -4,16 +4,11 @@ import BrandMark from "@/components/ui/BrandMark";
 import type { Dict, Lang } from "@/content";
 import { BRAND, displayPhone, displayWhatsApp, FACEBOOK_URL, telLink, waLink } from "@/lib/site";
 
-// One column grid for the footer and its bottom bar, so on md+ the credit
-// starts exactly under the third column ("More") and the copyright under the
-// brand column.
-const COLUMNS = "container-page grid md:grid-cols-[1.4fr_1fr_1fr] md:gap-x-12";
-
 export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
   const home = `/${lang}`;
   return (
     <footer id="contact" className="border-t border-line bg-surface">
-      <div className={`${COLUMNS} gap-12 py-16`}>
+      <div className="container-page grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
           <BrandMark />
           <p className="mt-4 text-ink-soft">{t.footer.tagline}</p>
@@ -48,7 +43,9 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
           </ul>
         </div>
 
-        <div>
+        {/* On md+ this last column is right-aligned to the container edge, and
+            the credit in the bottom bar ends at the same edge. */}
+        <div className="md:text-right">
           <h2 className="font-display text-base font-semibold text-ink">{t.footer.linksTitle}</h2>
           <ul className="mt-4 grid gap-3 text-ink-soft">
             <li>
@@ -71,11 +68,11 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
         {/* Below md the floating WhatsApp button (and the dev-only Next.js
             indicator) sit over the page's bottom corners, so leave room under
             the last line for them instead of letting them cover it. */}
-        <div className={`${COLUMNS} gap-2 pt-6 pb-24 text-left text-sm text-ink-mute md:items-center md:pb-6`}>
-          <p className="md:col-span-2">
+        <div className="container-page flex flex-col items-start gap-2 pt-6 pb-24 text-left text-sm text-ink-mute md:flex-row md:items-center md:justify-between md:gap-12 md:pb-6">
+          <p>
             © {new Date().getFullYear()} <span className="font-semibold text-accent-strong dark:text-accent">{BRAND}</span>. {t.footer.rights}
           </p>
-          <p className="md:col-start-3">
+          <p className="md:text-right">
             {t.footer.credit.before}
             <a
               href="https://shokhersoft.com"
