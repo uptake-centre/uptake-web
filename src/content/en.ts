@@ -235,6 +235,7 @@ const en: Dict = {
     links: ["Free resources", "Videos", "Student success", "Our writing"],
     hours: "Contact hours: Saturday to Thursday, 4 pm to 9 pm",
     rights: "All rights reserved.",
+    credit: { before: "Developed by ", after: "" },
   },
   video: { soon: "This video will be added soon.", close: "Close" },
   wa: {

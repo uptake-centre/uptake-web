@@ -237,6 +237,8 @@ const bn: Dict = {
     links: ["ফ্রি রিসোর্স", "ভিডিও", "শিক্ষার্থীদের সাফল্য", "আমাদের লেখা"],
     hours: "যোগাযোগের সময়: শনি-বৃহস্পতি, বিকাল ৪টা থেকে রাত ৯টা",
     rights: "সর্বস্বত্ব সংরক্ষিত।",
+    // Reads "ShokherSoft-এর তৈরি"; the brand name stays in English.
+    credit: { before: "", after: "-এর তৈরি" },
   },
   video: { soon: "ভিডিওটি শীঘ্রই যোগ করা হবে।", close: "বন্ধ করুন" },
   wa: {

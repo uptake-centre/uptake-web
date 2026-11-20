@@ -92,6 +92,8 @@ export type Dict = {
     links: string[];
     hours: string;
     rights: string;
+    /** Developer credit around the ShokherSoft link, so word order fits each language. */
+    credit: { before: string; after: string };
   };
   video: { soon: string; close: string };
   wa: { levelCheck: string; fees: string; pdf: string; book: string };

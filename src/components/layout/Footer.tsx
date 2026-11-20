@@ -63,9 +63,18 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="container-page py-6 text-sm text-ink-mute">
-          © {new Date().getFullYear()} {BRAND}. {t.footer.rights}
-        </p>
+        <div className="container-page flex flex-col gap-2 py-6 text-sm text-ink-mute md:flex-row md:items-center md:justify-between">
+          <p>
+            © {new Date().getFullYear()} {BRAND}. {t.footer.rights}
+          </p>
+          <p>
+            {t.footer.credit.before}
+            <a href="https://shokhersoft.com" target="_blank" rel="noopener" lang="en" className="font-medium hover:text-ink">
+              ShokherSoft
+            </a>
+            {t.footer.credit.after}
+          </p>
+        </div>
       </div>
     </footer>
   );
