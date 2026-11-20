@@ -4,11 +4,16 @@ import BrandMark from "@/components/ui/BrandMark";
 import type { Dict, Lang } from "@/content";
 import { BRAND, displayPhone, displayWhatsApp, FACEBOOK_URL, telLink, waLink } from "@/lib/site";
 
+// One column grid for the footer and its bottom bar, so on md+ the credit
+// starts exactly under the third column ("More") and the copyright under the
+// brand column.
+const COLUMNS = "container-page grid md:grid-cols-[1.4fr_1fr_1fr] md:gap-x-12";
+
 export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
   const home = `/${lang}`;
   return (
     <footer id="contact" className="border-t border-line bg-surface">
-      <div className="container-page grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className={`${COLUMNS} gap-12 py-16`}>
         <div className="max-w-sm">
           <BrandMark />
           <p className="mt-4 text-ink-soft">{t.footer.tagline}</p>
@@ -66,13 +71,19 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
         {/* Below md the floating WhatsApp button (and the dev-only Next.js
             indicator) sit over the page's bottom corners, so leave room under
             the last line for them instead of letting them cover it. */}
-        <div className="container-page flex flex-col items-start gap-2 pt-6 pb-24 text-left text-sm text-ink-mute md:flex-row md:items-center md:justify-between md:pb-6">
-          <p>
-            © {new Date().getFullYear()} {BRAND}. {t.footer.rights}
+        <div className={`${COLUMNS} gap-2 pt-6 pb-24 text-left text-sm text-ink-mute md:items-center md:pb-6`}>
+          <p className="md:col-span-2">
+            © {new Date().getFullYear()} <span className="font-semibold text-accent-strong dark:text-accent">{BRAND}</span>. {t.footer.rights}
           </p>
-          <p>
+          <p className="md:col-start-3">
             {t.footer.credit.before}
-            <a href="https://shokhersoft.com" target="_blank" rel="noopener" lang="en" className="font-medium hover:text-ink">
+            <a
+              href="https://shokhersoft.com"
+              target="_blank"
+              rel="noopener"
+              lang="en"
+              className="font-semibold text-accent-strong underline-offset-2 hover:text-accent-ink hover:underline dark:text-accent dark:hover:text-accent-strong"
+            >
               ShokherSoft
             </a>
             {t.footer.credit.after}
