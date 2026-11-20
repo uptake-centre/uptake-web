@@ -2,10 +2,12 @@ import Link from "next/link";
 import { ArrowRightIcon, MoonStarsIcon, SunHorizonIcon, SunIcon } from "@phosphor-icons/react/ssr";
 import Reveal from "@/components/ui/Reveal";
 import type { Dict, Lang } from "@/content";
+import { SCHEDULE_SLOTS } from "@/content/courses";
 
 const ICONS = [SunIcon, SunHorizonIcon, MoonStarsIcon];
 
-// Static for now. Batches and times will come from the portal in phase 2.
+// Static for now. Batches and times will come from the portal in phase 2,
+// so they are English only (src/content/courses.ts) on both languages.
 export default function Schedule({ t, lang }: { t: Dict; lang: Lang }) {
   return (
     <section className="section bg-sunken">
@@ -16,7 +18,7 @@ export default function Schedule({ t, lang }: { t: Dict; lang: Lang }) {
         </Reveal>
 
         <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {t.schedule.slots.map((slot, i) => {
+          {SCHEDULE_SLOTS.map((slot, i) => {
             const Icon = ICONS[i];
             return (
               <Reveal key={slot.name} delay={i * 0.08} className="rounded-panel bg-surface p-6">

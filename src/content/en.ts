@@ -123,23 +123,9 @@ const en: Dict = {
   },
   course: {
     title: "Course structure",
-    facts: [
-      { label: "Classes per week", value: "3" },
-      { label: "Each class", value: "90 minutes" },
-      { label: "Students per batch", value: "Max 16" },
-      { label: "Length of a level", value: "4 months" },
-      { label: "Levels per year", value: "2" },
-      { label: "Core classes per level", value: "48 (72 hours)" },
-      { label: "Skills", value: "Speaking, Listening, Reading, Writing" },
-      { label: "Admission", value: "Through a free Level Check" },
-    ],
   },
   levels: {
     title: "6 levels, from first words to fluency",
-    body: "Each level has 48 core classes (excluding exam preparation and the final exam), 90 minutes each, over 4 months.",
-    items: ["Foundation", "Builder", "Confidence", "Fluency", "Advanced", "Mastery"],
-    levelWord: "Level",
-    meta: "4 months, 48 classes, 72 hours",
     register: "Register",
     helpTitle: "Not sure which level fits? An English expert will check your child's level for free.",
     helpCta: "Book a free Level Check",
@@ -148,32 +134,6 @@ const en: Dict = {
     title: "Class schedule",
     body: "Learning a language isn't a once-a-week thing. So we use English three days a week: Friday, Saturday and Tuesday.",
     note: "Out of respect for Maghrib, no classes are held between 4:45 pm and 7:15 pm.",
-    slots: [
-      {
-        name: "Morning",
-        times: [
-          { day: "Fri", time: "9:00-10:30 am" },
-          { day: "Sat", time: "9:00-10:30 am" },
-          { day: "Tue", time: "7:30-9:00 pm" },
-        ],
-      },
-      {
-        name: "Afternoon",
-        times: [
-          { day: "Fri", time: "3:00-4:30 pm" },
-          { day: "Sat", time: "3:00-4:30 pm" },
-          { day: "Tue", time: "7:30-9:00 pm" },
-        ],
-      },
-      {
-        name: "Evening",
-        times: [
-          { day: "Fri", time: "7:30-9:00 pm" },
-          { day: "Sat", time: "7:30-9:00 pm" },
-          { day: "Tue", time: "7:30-9:00 pm" },
-        ],
-      },
-    ],
     cta: "Register for your preferred slot",
   },
   fees: {

@@ -2,6 +2,9 @@ export type Lang = "bn" | "en";
 
 export const LANGS: Lang[] = ["bn", "en"];
 
+/** Bangla is the default: "/" redirects here and it is the hreflang x-default. */
+export const DEFAULT_LANG: Lang = "bn";
+
 export type Dict = {
   meta: { title: string; description: string; keywords: string[] };
   nav: {
@@ -44,13 +47,9 @@ export type Dict = {
     videoLabel: string;
   };
   progress: { title: string; steps: { title: string; text: string }[] };
-  course: { title: string; facts: { label: string; value: string }[] };
+  course: { title: string };
   levels: {
     title: string;
-    body: string;
-    items: string[];
-    levelWord: string;
-    meta: string;
     register: string;
     helpTitle: string;
     helpCta: string;
@@ -59,7 +58,6 @@ export type Dict = {
     title: string;
     body: string;
     note: string;
-    slots: { name: string; times: { day: string; time: string }[] }[];
     cta: string;
   };
   fees: {

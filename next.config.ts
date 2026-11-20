@@ -58,6 +58,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Bangla is the default language (DEFAULT_LANG in src/content/types.ts).
       { source: "/", destination: "/bn", permanent: false },
       { source: "/register", destination: "/bn/register", permanent: false },
     ];

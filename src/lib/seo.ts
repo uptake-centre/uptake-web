@@ -1,4 +1,5 @@
 import { getDict, type Lang } from "@/content";
+import { COURSE } from "@/content/courses";
 import { BRAND, FACEBOOK_URL, PHONE, SITE_URL } from "./site";
 
 // Structured data for Google: an educational organization with its course.
@@ -20,8 +21,8 @@ export function organizationJsonLd(lang: Lang) {
       },
       {
         "@type": "Course",
-        name: lang === "bn" ? "Live Online English (৭-১৬ বছর)" : "Live Online English (ages 7-16)",
-        description: t.levels.body,
+        name: COURSE.name,
+        description: COURSE.summary,
         provider: { "@id": `${SITE_URL}/#organization` },
         inLanguage: ["en", "bn"],
         hasCourseInstance: {
