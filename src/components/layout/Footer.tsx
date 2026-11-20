@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FacebookLogoIcon, PhoneIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import BrandMark from "@/components/ui/BrandMark";
 import type { Dict, Lang } from "@/content";
-import { BRAND, displayPhone, FACEBOOK_URL, telLink, waLink } from "@/lib/site";
+import { BRAND, displayPhone, displayWhatsApp, FACEBOOK_URL, telLink, waLink } from "@/lib/site";
 
 export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
   const home = `/${lang}`;
@@ -30,7 +30,7 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
               <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="inline-flex items-center gap-2.5 hover:text-ink">
                 <WhatsappLogoIcon className="size-5 text-accent" />
                 <span>
-                  {t.footer.whatsapp}: <span dir="ltr">{displayPhone()}</span>
+                  {t.footer.whatsapp}: <span dir="ltr">{displayWhatsApp()}</span>
                 </span>
               </a>
             </li>

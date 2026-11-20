@@ -1,7 +1,7 @@
 // Site-wide settings read from env, with the client's placeholder values as defaults.
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://uptakecentre.com";
-export const PHONE = process.env.NEXT_PUBLIC_PHONE || "8801700000000";
-export const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP || "8801700000000";
+export const PHONE = process.env.NEXT_PUBLIC_PHONE || "8801975430682";
+export const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP || "8801314773322";
 export const FACEBOOK_URL = process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://facebook.com/";
 export const BRAND = "Uptakecentre";
 
@@ -21,4 +21,8 @@ export function telLink() {
 
 export function displayPhone() {
   return `+${PHONE}`;
+}
+
+export function displayWhatsApp() {
+  return `+${WHATSAPP}`;
 }

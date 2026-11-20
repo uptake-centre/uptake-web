@@ -2,7 +2,7 @@
 
 /*
   Uptakecentre design tokens
-  - Neutrals: zinc family only. Accent: one deep green, used everywhere.
+  - Neutrals: zinc family only. Accent: one cyan, taken from the logo, used everywhere.
   - Shape rule: buttons and chips are full pills, panels are 20px (rounded-panel),
     inputs are 12px (rounded-field). Nothing else.
   - Light and dark follow the system setting.
@@ -41,10 +41,10 @@
   --ink-soft: #3f4447;
   --ink-mute: #63696d;
   --line: #e3e5e4;
-  --accent: #0b6b4c;
-  --accent-strong: #08573d;
-  --accent-soft: #e6f2ec;
-  --accent-ink: #0a5a40;
+  --accent: #0e8eb3;
+  --accent-strong: #0b7396;
+  --accent-soft: #e3f6fb;
+  --accent-ink: #0a6a8a;
   --on-accent: #fafafa;
   --danger: #b42318;
 }
@@ -59,11 +59,11 @@
     --ink-soft: #c7cdca;
     --ink-mute: #98a19d;
     --line: #2a302e;
-    --accent: #3cbf8c;
-    --accent-strong: #5ad1a2;
-    --accent-soft: #15302a;
-    --accent-ink: #7fdcb6;
-    --on-accent: #08130f;
+    --accent: #1bb5da;
+    --accent-strong: #4cc8e6;
+    --accent-soft: #0f2e38;
+    --accent-ink: #7fd6ec;
+    --on-accent: #04161c;
     --danger: #f97066;
   }
 }
