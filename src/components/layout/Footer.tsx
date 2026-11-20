@@ -63,7 +63,10 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
         </div>
       </div>
       <div className="border-t border-line">
-        <div className="container-page flex flex-col gap-2 py-6 text-sm text-ink-mute md:flex-row md:items-center md:justify-between">
+        {/* Below md the floating WhatsApp button (and the dev-only Next.js
+            indicator) sit over the page's bottom corners, so leave room under
+            the last line for them instead of letting them cover it. */}
+        <div className="container-page flex flex-col items-start gap-2 pt-6 pb-24 text-left text-sm text-ink-mute md:flex-row md:items-center md:justify-between md:pb-6">
           <p>
             © {new Date().getFullYear()} {BRAND}. {t.footer.rights}
           </p>
