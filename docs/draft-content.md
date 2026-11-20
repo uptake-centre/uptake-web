@@ -89,7 +89,7 @@ Status: client's draft. Placeholders (phone, Facebook, videos, teacher names) st
 
 ## 9. Teachers (#teachers)
 - Title: আপনার সন্তান কার কাছে শিখছে — সেটাই সবচেয়ে গুরুত্বপূর্ণ
-- **ফারহানা আহমেদ** — Cambridge DELTA Qualified — ✓ 12+ years ELT experience ✓ Former British Council teacher ✓ Young Learner specialist — Watch 30-sec Teacher Introduction ▶
+- **ফারহান আহমেদ** — Cambridge DELTA Qualified — ✓ 12+ years ELT experience ✓ Former British Council teacher ✓ Young Learner specialist — Watch 30-sec Teacher Introduction ▶
 - **তানভীর হোসেন** — IELTS Examiner · Cambridge English Speaking Examiner — ✓ Speaking practice ও assessment পরিচালনা ✓ Cambridge CELTA-qualified ✓ কিশোর-কিশোরীদের স্পিকিং কোচ — Watch 30-sec Teacher Introduction ▶
 - (No photos in draft)
 

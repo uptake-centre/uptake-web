@@ -97,7 +97,7 @@ const bn: Dict = {
     ],
     people: [
       {
-        name: "ফারহানা আহমেদ",
+        name: "ফারহান আহমেদ",
         initials: "ফা",
         role: "Cambridge DELTA Qualified",
         points: ["12+ বছরের ELT অভিজ্ঞতা", "সাবেক British Council শিক্ষক", "Young Learner specialist"],

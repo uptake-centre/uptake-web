@@ -95,7 +95,7 @@ const en: Dict = {
     ],
     people: [
       {
-        name: "Farhana Ahmed",
+        name: "Farhan Ahmed",
         initials: "FA",
         role: "Cambridge DELTA Qualified",
         points: ["12+ years of ELT experience", "Former British Council teacher", "Young Learner specialist"],
