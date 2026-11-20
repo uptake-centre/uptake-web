@@ -66,7 +66,7 @@ export default async function RootLayout({
   if (!isLang(lang)) notFound();
 
   return (
-    <html lang={lang} className={noto.variable}>
+    <html lang={lang} className={noto.variable} data-scroll-behavior="smooth">
       <body>
         <script
           type="application/ld+json"
