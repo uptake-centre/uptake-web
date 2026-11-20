@@ -18,7 +18,7 @@ Status: client's draft. Placeholders (phone, Facebook, videos, teacher names) st
   - Free PDF: "আমি ৪০টি স্পিকিং টপিকের ফ্রি PDF চাই"
   - Final CTA: "আমি আমার সন্তানের জন্য আসন বুক করতে চাই"
 - Registration form: `./Registration.dc.html` — **404, page does not exist yet**
-- Facebook: `https://facebook.com/` (placeholder)
+- Facebook: `https://www.facebook.com/uptakelearningcentre`
 - Teacher intro videos, blog posts, footer links (ফ্রি রিসোর্স, ভিডিও, শিক্ষার্থীদের সাফল্য, আমাদের লেখা): `#` (placeholders)
 - Demo video: empty slot — "৬০ সেকেন্ডের real class ক্লিপ দিন — YouTube lecture নয়"
 
