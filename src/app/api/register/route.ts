@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import nodemailer, { type Transporter } from "nodemailer";
-import { LIMITS, normalizeAge, normalizePhone, validate, type RegistrationInput } from "@/lib/registration";
+import { DEFAULT_REGISTRATION_TO, LIMITS, normalizeAge, normalizePhone, validate, type RegistrationInput } from "@/lib/registration";
 
 // Module 1.2: custom enquiry form. Validates, rate-limits, and emails each
-// registration to the client. Mail setup follows sondipon-server's mailer
+// registration to the client (REGISTRATION_TO, default farhan@averroes.edu.bd). Mail setup follows sondipon-server's mailer
 // (SMTP via nodemailer). Without SMTP_HOST it only logs (local development).
 
 export const runtime = "nodejs";
@@ -99,7 +99,8 @@ export async function POST(req: Request) {
     .join("")}</table>`;
 
   const mailer = getTransporter();
-  if (!mailer || !process.env.REGISTRATION_TO) {
+  const to = process.env.REGISTRATION_TO || DEFAULT_REGISTRATION_TO;
+  if (!mailer) {
     console.info("[register] SMTP not configured, registration logged only:\n" + text);
     return NextResponse.json({ ok: true });
   }
@@ -107,7 +108,7 @@ export async function POST(req: Request) {
   try {
     await mailer.sendMail({
       from: process.env.MAIL_FROM || process.env.SMTP_USER,
-      to: process.env.REGISTRATION_TO,
+      to,
       replyTo: input.email || undefined,
       subject: `New registration: ${input.childName} (age ${normalizeAge(input.childAge)})`,
       text,
