@@ -10,7 +10,7 @@ export default function FloatingWhatsApp({ t }: { t: Dict }) {
       target="_blank"
       rel="noopener"
       aria-label={t.hero.primary}
-      className="fixed right-4 bottom-4 z-30 grid size-14 place-items-center rounded-full bg-accent text-on-accent shadow-[0_8px_24px_-8px_rgb(14_142_179/0.55)] transition-transform active:scale-95 md:hidden"
+      className="fixed right-4 bottom-4 z-30 grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-[0_8px_24px_-8px_rgb(37_211_102/0.6)] transition-transform active:scale-95 md:hidden"
     >
       <WhatsappLogoIcon weight="fill" className="size-7" />
     </a>

@@ -25,6 +25,7 @@
   --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
   --color-danger: var(--danger);
+  --color-whatsapp: var(--whatsapp);
 
   --radius-panel: 20px;
   --radius-field: 12px;
@@ -46,6 +47,8 @@
   --accent-soft: #e3f6fb;
   --accent-ink: #0a6a8a;
   --on-accent: #fafafa;
+  /* WhatsApp brand green, same in light and dark. */
+  --whatsapp: #25d366;
   --danger: #b42318;
 }
 

@@ -20,7 +20,7 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
           <ul className="mt-4 grid gap-3 text-ink-soft">
             <li>
               <a href={telLink()} className="inline-flex items-center gap-2.5 hover:text-ink">
-                <PhoneIcon className="size-5 text-accent" />
+                <PhoneIcon weight="fill" className="size-5 text-accent" />
                 <span>
                   {t.footer.phone}: <span dir="ltr">{displayPhone()}</span>
                 </span>
@@ -28,7 +28,7 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
             </li>
             <li>
               <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="inline-flex items-center gap-2.5 hover:text-ink">
-                <WhatsappLogoIcon className="size-5 text-accent" />
+                <WhatsappLogoIcon weight="fill" className="size-5 text-whatsapp" />
                 <span>
                   {t.footer.whatsapp}: <span dir="ltr">{displayWhatsApp()}</span>
                 </span>
@@ -36,7 +36,7 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
             </li>
             <li>
               <a href={FACEBOOK_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-2.5 hover:text-ink">
-                <FacebookLogoIcon className="size-5 text-accent" />
+                <FacebookLogoIcon weight="fill" className="size-5 text-accent" />
                 {t.footer.facebook}
               </a>
             </li>
