@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Noto_Sans_Bengali } from "next/font/google";
 import "../globals.css";
-import { getDict, isLang, LANGS } from "@/content";
+import { DEFAULT_LANG, getDict, isLang, LANGS } from "@/content";
 import { BRAND, SITE_URL } from "@/lib/site";
 import { organizationJsonLd } from "@/lib/seo";
 import Analytics from "@/components/layout/Analytics";
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     keywords: t.meta.keywords,
     alternates: {
       canonical: `/${lang}`,
-      languages: { bn: "/bn", en: "/en", "x-default": "/bn" },
+      languages: { bn: "/bn", en: "/en", "x-default": `/${DEFAULT_LANG}` },
     },
     openGraph: {
       type: "website",
@@ -66,7 +66,7 @@ export default async function RootLayout({
   if (!isLang(lang)) notFound();
 
   return (
-    <html lang={lang} className={noto.variable}>
+    <html lang={lang} className={noto.variable} data-scroll-behavior="smooth">
       <body>
         <script
           type="application/ld+json"

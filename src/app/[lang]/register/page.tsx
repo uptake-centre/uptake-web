@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon, CheckIcon } from "@phosphor-icons/react/ssr";
-import { getDict, isLang } from "@/content";
+import { DEFAULT_LANG, getDict, isLang } from "@/content";
+import { SCHEDULE_SLOTS } from "@/content/courses";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import RegistrationForm from "@/components/form/RegistrationForm";
@@ -14,7 +15,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return {
     title: t.form.title,
     description: t.form.intro,
-    alternates: { canonical: `/${lang}/register`, languages: { bn: "/bn/register", en: "/en/register" } },
+    alternates: {
+      canonical: `/${lang}/register`,
+      languages: { bn: "/bn/register", en: "/en/register", "x-default": `/${DEFAULT_LANG}/register` },
+    },
   };
 }
 
@@ -46,7 +50,7 @@ export default async function RegisterPage({ params }: { params: Promise<{ lang:
             ))}
           </ul>
         </aside>
-        <RegistrationForm f={t.form} slots={t.schedule.slots.map((s) => s.name)} lang={lang} waMessage={t.wa.book} />
+        <RegistrationForm f={t.form} slots={SCHEDULE_SLOTS.map((s) => s.name)} lang={lang} waMessage={t.wa.book} />
       </main>
       <Footer t={t} lang={lang} />
     </>

@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Placeholder until the client's logo arrives. Matches BrandMark. -->
-  <rect width="64" height="64" rx="16" fill="#0b6b4c"/>
-  <path d="M20 16v19c0 8 5 13 12 13s12-5 12-13V16" fill="none" stroke="#fafafa" stroke-width="7" stroke-linecap="round"/>
-</svg>

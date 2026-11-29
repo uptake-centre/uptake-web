@@ -18,7 +18,7 @@ Status: client's draft. Placeholders (phone, Facebook, videos, teacher names) st
   - Free PDF: "আমি ৪০টি স্পিকিং টপিকের ফ্রি PDF চাই"
   - Final CTA: "আমি আমার সন্তানের জন্য আসন বুক করতে চাই"
 - Registration form: `./Registration.dc.html` — **404, page does not exist yet**
-- Facebook: `https://facebook.com/` (placeholder)
+- Facebook: `https://www.facebook.com/uptakelearningcentre`
 - Teacher intro videos, blog posts, footer links (ফ্রি রিসোর্স, ভিডিও, শিক্ষার্থীদের সাফল্য, আমাদের লেখা): `#` (placeholders)
 - Demo video: empty slot — "৬০ সেকেন্ডের real class ক্লিপ দিন — YouTube lecture নয়"
 
@@ -89,7 +89,7 @@ Status: client's draft. Placeholders (phone, Facebook, videos, teacher names) st
 
 ## 9. Teachers (#teachers)
 - Title: আপনার সন্তান কার কাছে শিখছে — সেটাই সবচেয়ে গুরুত্বপূর্ণ
-- **ফারহানা আহমেদ** — Cambridge DELTA Qualified — ✓ 12+ years ELT experience ✓ Former British Council teacher ✓ Young Learner specialist — Watch 30-sec Teacher Introduction ▶
+- **ফারহান আহমেদ** — Cambridge DELTA Qualified — ✓ 12+ years ELT experience ✓ Former British Council teacher ✓ Young Learner specialist — Watch 30-sec Teacher Introduction ▶
 - **তানভীর হোসেন** — IELTS Examiner · Cambridge English Speaking Examiner — ✓ Speaking practice ও assessment পরিচালনা ✓ Cambridge CELTA-qualified ✓ কিশোর-কিশোরীদের স্পিকিং কোচ — Watch 30-sec Teacher Introduction ▶
 - (No photos in draft)
 

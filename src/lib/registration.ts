@@ -65,3 +65,6 @@ export const LIMITS = {
   slot: 40,
   notes: 1000,
 } as const;
+
+/** Where registrations are emailed. REGISTRATION_TO overrides it. */
+export const DEFAULT_REGISTRATION_TO = "farhan@averroes.edu.bd";
