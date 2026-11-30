@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRightIcon, MapPinIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import { BlurText } from "@/components/motion/blur-text";
 import type { Dict } from "@/content";
@@ -8,6 +9,26 @@ export default function Hero({ t }: { t: Dict }) {
   return (
     <section className="container-page grid grid-cols-1 items-center gap-12 pt-10 pb-16 md:pt-16 md:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20">
       <div className="min-w-0">
+        {/* Cambridge badge. Logos sit on white in both themes, as Cambridge's artwork expects. */}
+        <div className="mb-7 inline-flex items-center gap-4 rounded-panel border border-line bg-white px-5 py-3 shadow-[0_6px_20px_-12px_rgb(0_0_0/0.25)]">
+          <Image
+            src="/images/cambridge-english-qualifications.webp"
+            alt="We prepare for Cambridge English Qualifications"
+            width={1078}
+            height={450}
+            priority
+            className="h-10 w-auto sm:h-12"
+          />
+          <span aria-hidden className="h-10 w-px bg-[#e5e5e5] sm:h-12" />
+          <Image
+            src="/images/cambridge-assessment-english.png"
+            alt="Cambridge Assessment English"
+            width={1009}
+            height={1385}
+            priority
+            className="h-12 w-auto sm:h-14"
+          />
+        </div>
         <p className="text-sm font-semibold text-accent-ink">{t.hero.eyebrow}</p>
         <BlurText
           as="h1"
