@@ -10,7 +10,7 @@ import { REGISTER_URL, waLink } from "@/lib/site";
 export default function Levels({ t }: { t: Dict }) {
   const total = LEVELS.length;
   return (
-    <section className="section container-page">
+    <section id="courses" className="section container-page scroll-mt-20">
       <Reveal>
         <h2 className="h2">{t.course.title}</h2>
       </Reveal>
