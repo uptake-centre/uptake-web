@@ -3,7 +3,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://uptakecentr
 export const PHONE = process.env.NEXT_PUBLIC_PHONE || "8801342882211";
 export const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP || "8801342882211";
 export const FACEBOOK_URL = process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/uptakelearningcentre";
-export const BRAND = "Uptakecentre";
+export const BRAND = "Uptake Learning Centre";
 
 /** Registration happens on the client's Google Form (our own form needs SMTP first). */
 export const REGISTER_URL = process.env.NEXT_PUBLIC_REGISTER_URL || "https://forms.gle/hac7jc6RfeJNQXEPA";
