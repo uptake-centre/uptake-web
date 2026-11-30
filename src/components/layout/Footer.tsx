@@ -1,21 +1,22 @@
 import Link from "next/link";
-import { FacebookLogoIcon, MapPinIcon, PhoneIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
+import { FacebookLogoIcon, PhoneIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import BrandMark from "@/components/ui/BrandMark";
 import type { Dict, Lang } from "@/content";
-import { BRAND, displayPhone, displayWhatsApp, FACEBOOK_URL, telLink, waLink } from "@/lib/site";
+import { BRAND, displayPhone, displayWhatsApp, FACEBOOK_URL, REGISTER_URL, telLink, waLink } from "@/lib/site";
 
 export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
   const home = `/${lang}`;
   return (
     <footer id="contact" className="border-t border-line bg-surface">
-      <div className="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_0.8fr]">
+      <div className="container-page grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
           <BrandMark />
           <p className="mt-4 text-ink-soft">{t.footer.tagline}</p>
+          <p className="mt-6 text-sm text-ink-mute">{t.footer.hours}</p>
         </div>
 
         <div>
-          <h2 className="font-display text-base font-semibold text-ink">{t.footer.contactTitle}</h2>
+          <h2 className="font-display text-base font-semibold text-ink">{t.nav.links[4].label}</h2>
           <ul className="mt-4 grid gap-3 text-ink-soft">
             <li>
               <a href={telLink()} className="inline-flex items-center gap-2.5 hover:text-ink">
@@ -26,7 +27,7 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
               </a>
             </li>
             <li>
-              <a href={waLink(t.wa.general)} target="_blank" rel="noopener" className="inline-flex items-center gap-2.5 hover:text-ink">
+              <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="inline-flex items-center gap-2.5 hover:text-ink">
                 <WhatsappLogoIcon weight="fill" className="size-5 text-whatsapp" />
                 <span>
                   {t.footer.whatsapp}: <span dir="ltr">{displayWhatsApp()}</span>
@@ -42,24 +43,17 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
           </ul>
         </div>
 
-        <div>
-          <h2 className="font-display text-base font-semibold text-ink">{t.footer.campusTitle}</h2>
-          <p lang="en" className="mt-4 flex gap-2.5 text-ink-soft">
-            <MapPinIcon weight="fill" className="mt-0.5 size-5 shrink-0 text-accent" />
-            <span>
-              <span className="whitespace-nowrap">House 13, Main Road,</span> <span className="whitespace-nowrap">Block G,</span>
-              <br />
-              Aftabnagar, Dhaka
-            </span>
-          </p>
-        </div>
-
-        {/* On lg this last column is right-aligned to the container edge, and
+        {/* On md+ this last column is right-aligned to the container edge, and
             the credit in the bottom bar ends at the same edge. */}
-        <div className="lg:text-right">
+        <div className="md:text-right">
           <h2 className="font-display text-base font-semibold text-ink">{t.footer.linksTitle}</h2>
           <ul className="mt-4 grid gap-3 text-ink-soft">
-            {t.nav.links.map((l) => (
+            <li>
+              <a href={REGISTER_URL} target="_blank" rel="noopener" className="hover:text-ink">
+                {t.nav.register}
+              </a>
+            </li>
+            {t.footer.links.map((l) => (
               <li key={l.id}>
                 <Link href={`${home}#${l.id}`} className="hover:text-ink">
                   {l.label}

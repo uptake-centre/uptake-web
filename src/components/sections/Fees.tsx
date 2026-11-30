@@ -1,53 +1,61 @@
-import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import { CheckIcon, GiftIcon, InfoIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import Reveal from "@/components/ui/Reveal";
 import type { Dict } from "@/content";
+import { REGISTER_URL, waLink } from "@/lib/site";
 
 // Static fee values for now; will be managed from the portal later.
 export default function Fees({ t }: { t: Dict }) {
-  const f = t.fees;
   return (
-    <section id="fees" className="section container-page scroll-mt-20">
-      <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-        <Reveal>
-          <p className="eyebrow">{f.eyebrow}</p>
-          <h2 className="h2 mt-3">{f.title}</h2>
-          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-panel border border-line bg-line">
-            {f.items.map((item, i) => (
-              <div key={item.label} className="bg-surface p-5 md:p-7">
-                <dt className="text-sm text-ink-mute">{item.label}</dt>
-                <dd
-                  className={`mt-2 font-display font-semibold tabular-nums ${
-                    i < 2 ? "text-3xl text-ink md:text-4xl" : "text-2xl text-accent-ink md:text-3xl"
-                  }`}
-                >
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-5 text-ink-soft">{f.payment}</p>
-          <a href="#register" className="btn btn-primary mt-8">
-            {f.cta}
-            <ArrowRightIcon className="size-5" />
-          </a>
+    <section id="fees" className="section container-page">
+      <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-stretch">
+        <Reveal className="flex flex-col justify-center">
+          <p className="inline-flex items-center gap-2 self-start rounded-full bg-accent-soft px-3.5 py-1.5 text-sm font-semibold text-accent-ink">
+            <GiftIcon weight="fill" className="size-4" />
+            {t.fees.badge}
+          </p>
+          <h2 className="h2 mt-5">{t.fees.title}</h2>
+          <p className="lead mt-4">{t.fees.sub}</p>
+          <p className="mt-8 text-ink-soft">{t.fees.tagline}</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="self-center rounded-panel bg-sunken p-7 md:p-9">
-          <h3 className="font-display text-2xl font-semibold text-ink">{f.stepsTitle}</h3>
-          <p className="mt-2 text-ink-soft">{f.stepsSub}</p>
-          <ol className="mt-7 grid gap-6">
-            {f.steps.map((s, i) => (
-              <li key={s.title} className="grid grid-cols-[auto_1fr] gap-4">
-                <span className="grid size-10 place-items-center rounded-full bg-accent font-display font-semibold text-on-accent">
-                  {i + 1}
-                </span>
-                <div>
-                  <p className="font-semibold text-ink">{s.title}</p>
-                  <p className="mt-0.5 text-ink-soft">{s.text}</p>
-                </div>
+        <Reveal delay={0.1} className="rounded-panel border border-line bg-surface p-7 md:p-10">
+          <p className="text-sm font-medium text-ink-mute">{t.fees.priceLabel}</p>
+          <p className="mt-3 flex items-baseline gap-1">
+            <span className="font-display text-5xl font-semibold tracking-tight text-ink tabular-nums md:text-6xl">
+              {t.fees.monthly}
+            </span>
+            <span className="text-lg text-ink-mute">{t.fees.perMonth}</span>
+          </p>
+          <p className="mt-1 text-sm text-ink-mute">{t.fees.scope}</p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-field bg-accent-soft px-4 py-3">
+            <span className="font-semibold text-ink">{t.fees.upfront}</span>
+            <span className="text-sm font-semibold text-accent-ink">{t.fees.upfrontNote}</span>
+          </div>
+
+          <ul className="mt-6 grid gap-2.5">
+            {t.fees.points.map((p) => (
+              <li key={p} className="flex gap-2.5 text-ink">
+                <CheckIcon weight="bold" className="mt-1 size-4 shrink-0 text-accent" />
+                {p}
               </li>
             ))}
-          </ol>
+            <li className="flex gap-2.5 text-ink-mute">
+              <InfoIcon className="mt-1 size-4 shrink-0" />
+              {t.fees.examNote}
+            </li>
+          </ul>
+          <p className="mt-5 text-sm text-ink-soft">{t.fees.payment}</p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn btn-primary">
+              {t.fees.ctaPrimary}
+            </a>
+            <a href={waLink(t.wa.fees)} target="_blank" rel="noopener" className="btn btn-secondary">
+              <WhatsappLogoIcon className="size-5" />
+              {t.fees.ctaSecondary}
+            </a>
+          </div>
         </Reveal>
       </div>
     </section>

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ListIcon, PhoneIcon, WhatsappLogoIcon, XIcon } from "@phosphor-icons/react";
 import BrandMark from "@/components/ui/BrandMark";
 import type { Dict, Lang } from "@/content";
-import { BRAND, telLink, waLink } from "@/lib/site";
+import { BRAND, REGISTER_URL, telLink, waLink } from "@/lib/site";
 
 export default function Header({
   t,
@@ -63,8 +63,17 @@ export default function Header({
           >
             <PhoneIcon className="size-5" />
           </a>
-          <a href={anchor("register")} className="btn btn-primary hidden !min-h-11 !py-2 md:inline-flex">
+          <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn btn-secondary hidden !min-h-11 !py-2 md:inline-flex">
             {t.nav.register}
+          </a>
+          <a
+            href={waLink(t.wa.levelCheck)}
+            target="_blank"
+            rel="noopener"
+            className="btn btn-primary hidden !min-h-11 !py-2 md:inline-flex"
+          >
+            <WhatsappLogoIcon weight="fill" className="size-5" />
+            {t.nav.levelCheck}
           </a>
           <button
             type="button"
@@ -93,12 +102,12 @@ export default function Header({
               </a>
             ))}
             <div className="mt-6 grid gap-3">
-              <a href={anchor("register")} onClick={() => setOpen(false)} className="btn btn-primary">
-                {t.nav.register}
+              <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="btn btn-primary">
+                <WhatsappLogoIcon weight="fill" className="size-5" />
+                {t.hero.primary}
               </a>
-              <a href={waLink(t.wa.general)} target="_blank" rel="noopener" className="btn btn-secondary">
-                <WhatsappLogoIcon weight="fill" className="size-5 text-whatsapp" />
-                {t.nav.whatsapp}
+              <a href={REGISTER_URL} target="_blank" rel="noopener" onClick={() => setOpen(false)} className="btn btn-secondary">
+                {t.nav.register}
               </a>
               <a href={telLink()} className="btn btn-quiet">
                 <PhoneIcon className="size-5" />

@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const isProd = process.env.NODE_ENV === "production";
 
 // Security headers, adapted from sondipon-consumer and trimmed to the third
-// parties this landing page loads: YouTube embeds, Google Analytics and the
+// parties this landing page loads: YouTube and Google Maps embeds, Google Analytics and the
 // Facebook Pixel. Ships as Report-Only first; flip to enforce once clean.
 const CSP_REPORT_ONLY = true;
 
@@ -31,7 +31,7 @@ function buildCsp() {
       "https://www.facebook.com",
       ...(isProd ? [] : ["ws:"]),
     ],
-    "frame-src": ["'self'", "https://www.youtube-nocookie.com", "https://www.youtube.com"],
+    "frame-src": ["'self'", "https://www.youtube-nocookie.com", "https://www.youtube.com", "https://www.google.com", "https://maps.google.com"],
     "form-action": ["'self'"],
     ...(isProd ? { "upgrade-insecure-requests": [] } : {}),
   };

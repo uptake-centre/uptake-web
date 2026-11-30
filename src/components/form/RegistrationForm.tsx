@@ -182,7 +182,7 @@ export default function RegistrationForm({
         </Field>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field id="childAge" label={f.fields.childAge} error={err("childAge")}>
-            <input id="childAge" name="childAge" inputMode="numeric" maxLength={LIMITS.childAge} placeholder="6-12" className={inputCls} value={values.childAge} onChange={(e) => set("childAge", e.target.value)} {...aria("childAge")} />
+            <input id="childAge" name="childAge" inputMode="numeric" maxLength={LIMITS.childAge} placeholder="7-16" className={inputCls} value={values.childAge} onChange={(e) => set("childAge", e.target.value)} {...aria("childAge")} />
           </Field>
           <Field id="childClass" label={f.fields.childClass} optional={f.fields.optional}>
             <input id="childClass" name="childClass" maxLength={LIMITS.childClass} className={inputCls} value={values.childClass} onChange={(e) => set("childClass", e.target.value)} />

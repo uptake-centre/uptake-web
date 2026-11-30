@@ -197,13 +197,4 @@ a {
     max-width: 62ch;
     text-wrap: pretty;
   }
-
-  /* Small label above a section title. */
-  .eyebrow {
-    font-size: 0.8rem;
-    font-weight: 650;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-  }
 }

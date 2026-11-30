@@ -6,18 +6,21 @@ import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import Hero from "@/components/sections/Hero";
 import TrustStrip from "@/components/sections/TrustStrip";
-import Courses from "@/components/sections/Courses";
-import Learn from "@/components/sections/Learn";
-import Pathway from "@/components/sections/Pathway";
-import Purpose from "@/components/sections/Purpose";
+import Problems from "@/components/sections/Problems";
+import Method from "@/components/sections/Method";
+import InsideClass from "@/components/sections/InsideClass";
+import Teachers from "@/components/sections/Teachers";
+import Progress from "@/components/sections/Progress";
+import Levels from "@/components/sections/Levels";
 import Schedule from "@/components/sections/Schedule";
 import Fees from "@/components/sections/Fees";
+import PathwaySafety from "@/components/sections/PathwaySafety";
+import ParentResources from "@/components/sections/ParentResources";
 import Faq from "@/components/sections/Faq";
-import Register from "@/components/sections/Register";
 import FinalCta from "@/components/sections/FinalCta";
 
-// Section order follows the client's corrected reference site: promise,
-// courses, skills, Cambridge pathway, why us, schedule, fees, questions, sign-up.
+// Order follows the parent's decision path: promise, worry, method, proof
+// (teachers, progress), what they get (levels, schedule), price, reassurance.
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
@@ -26,19 +29,22 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
   return (
     <>
-      <OfferBar t={t} lang={lang} />
+      <OfferBar t={t} />
       <Header t={t} lang={lang} altHref={altHref} />
       <main>
         <Hero t={t} />
         <TrustStrip t={t} />
-        <Courses />
-        <Learn t={t} />
-        <Pathway t={t} />
-        <Purpose t={t} />
+        <Problems t={t} />
+        <Method t={t} />
+        <InsideClass t={t} />
+        <Teachers t={t} />
+        <Progress t={t} />
+        <Levels t={t} />
         <Schedule t={t} />
         <Fees t={t} />
+        <PathwaySafety t={t} />
+        <ParentResources t={t} />
         <Faq t={t} />
-        <Register t={t} />
         <FinalCta t={t} />
       </main>
       <Footer t={t} lang={lang} />
