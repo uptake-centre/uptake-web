@@ -19,8 +19,8 @@ import ParentResources from "@/components/sections/ParentResources";
 import Faq from "@/components/sections/Faq";
 import FinalCta from "@/components/sections/FinalCta";
 
-// Order follows the parent's decision path: promise, worry, method, proof
-// (teachers, progress), what they get (levels, schedule), price, reassurance.
+// Order (Faysal, 2026-11-30): promise, courses, what they learn, why us,
+// proof (teachers, progress), schedule, price, reassurance.
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
@@ -34,12 +34,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <main>
         <Hero t={t} />
         <TrustStrip t={t} />
+        <Levels t={t} />
         <Problems t={t} />
         <Method t={t} />
         <InsideClass t={t} />
         <Teachers t={t} />
         <Progress t={t} />
-        <Levels t={t} />
         <Schedule t={t} />
         <Fees t={t} />
         <PathwaySafety t={t} />
