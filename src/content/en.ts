@@ -3,7 +3,7 @@ import type { Dict } from "./types";
 // English version of bn.ts, translated from the client's corrected reference site (Nov 2026).
 const en: Dict = {
   meta: {
-    title: "Uptake Learning Centre | English for Young Learners, Ages 6-12",
+    title: "Uptake Learning Centre - English for Young Learners",
     description:
       "Cambridge English courses for children aged 6 to 12: Foundation, Starters, Movers and Flyers. Classes on campus in Aftabnagar, Dhaka, or live online. One free class for every new batch.",
     keywords: ["English for kids Dhaka", "Cambridge English Starters Movers Flyers", "Aftabnagar English course", "English for young learners", "Uptake Learning Centre"],

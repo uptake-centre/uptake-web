@@ -4,7 +4,7 @@ import type { Dict } from "./types";
 // Nov 2026). Punctuation adjusted (no em-dashes).
 const bn: Dict = {
   meta: {
-    title: "Uptake Learning Centre | ৬-১২ বছরের শিশুদের জন্য English for Young Learners",
+    title: "Uptake Learning Centre - English for Young Learners",
     description:
       "৬-১২ বছর বয়সীদের জন্য Cambridge English কোর্স: Foundation, Starters, Movers ও Flyers। আফতাবনগর ক্যাম্পাসে সরাসরি ক্লাস, অথবা অনলাইনে। নতুন ব্যাচে ১টি ফ্রি ক্লাস।",
     keywords: ["শিশুদের ইংরেজি", "Cambridge English Starters Movers Flyers", "আফতাবনগর ইংলিশ কোর্স", "English for young learners Dhaka", "Uptake Learning Centre"],

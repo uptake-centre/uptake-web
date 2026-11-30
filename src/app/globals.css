@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  Uptakecentre design tokens
+  Uptake Learning Centre design tokens
   - Neutrals: zinc family only. Accent: one cyan, taken from the logo, used everywhere.
   - Shape rule: buttons and chips are full pills, panels are 20px (rounded-panel),
     inputs are 12px (rounded-field). Nothing else.
