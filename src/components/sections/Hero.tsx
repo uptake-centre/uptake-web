@@ -57,7 +57,7 @@ export default function Hero({ t }: { t: Dict }) {
             title={t.hero.map.title}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="block aspect-[4/3] w-full border-0 bg-sunken grayscale-[35%] dark:opacity-85 sm:aspect-[4/2.9]"
+            className="block aspect-[4/3] w-full border-0 bg-sunken sm:aspect-[4/2.9]"
           />
           <a
             href={CAMPUS.mapUrl}
