@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ListIcon, PhoneIcon, WhatsappLogoIcon, XIcon } from "@phosphor-icons/react";
 import BrandMark from "@/components/ui/BrandMark";
 import type { Dict, Lang } from "@/content";
-import { telLink, waLink } from "@/lib/site";
+import { BRAND, REGISTER_URL, telLink, waLink } from "@/lib/site";
 
 export default function Header({
   t,
@@ -32,7 +32,7 @@ export default function Header({
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-page/90 backdrop-blur-md">
       <div className="container-page flex h-[68px] items-center justify-between gap-4">
-        <Link href={home} aria-label="Uptakecentre" onClick={() => setOpen(false)}>
+        <Link href={home} aria-label={BRAND} onClick={() => setOpen(false)}>
           <BrandMark />
         </Link>
 
@@ -63,9 +63,9 @@ export default function Header({
           >
             <PhoneIcon className="size-5" />
           </a>
-          <Link href={`/${lang}/register`} className="btn btn-secondary hidden !min-h-11 !py-2 md:inline-flex">
+          <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn btn-secondary hidden !min-h-11 !py-2 md:inline-flex">
             {t.nav.register}
-          </Link>
+          </a>
           <a
             href={waLink(t.wa.levelCheck)}
             target="_blank"
@@ -106,9 +106,9 @@ export default function Header({
                 <WhatsappLogoIcon weight="fill" className="size-5" />
                 {t.hero.primary}
               </a>
-              <Link href={`/${lang}/register`} onClick={() => setOpen(false)} className="btn btn-secondary">
+              <a href={REGISTER_URL} target="_blank" rel="noopener" onClick={() => setOpen(false)} className="btn btn-secondary">
                 {t.nav.register}
-              </Link>
+              </a>
               <a href={telLink()} className="btn btn-quiet">
                 <PhoneIcon className="size-5" />
                 {t.nav.call}

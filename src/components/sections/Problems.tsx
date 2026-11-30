@@ -2,7 +2,7 @@ import { CheckCircleIcon } from "@phosphor-icons/react/ssr";
 import Reveal from "@/components/ui/Reveal";
 import type { Dict } from "@/content";
 
-// Empathy first: name the parent's worry in their words, then the answer.
+// The six skills a child builds, then the promise behind them.
 export default function Problems({ t }: { t: Dict }) {
   return (
     <section className="section container-page grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
@@ -12,9 +12,14 @@ export default function Problems({ t }: { t: Dict }) {
         </Reveal>
         <ol className="mt-10 grid gap-8">
           {t.problems.items.map((item, i) => (
-            <Reveal as="li" key={item} delay={i * 0.08} className="grid grid-cols-[auto_1fr] gap-5">
+            <Reveal as="li" key={item.title} delay={i * 0.08} className="grid grid-cols-[auto_1fr] gap-5">
               <span className="font-display text-3xl font-semibold leading-none text-accent/45">{i + 1}</span>
-              <p className="text-lg leading-relaxed text-ink">&ldquo;{item}&rdquo;</p>
+              <div>
+                <p lang="en" className="font-display text-lg font-semibold leading-snug text-ink">
+                  {item.title}
+                </p>
+                <p className="mt-1 leading-relaxed text-ink-soft">{item.text}</p>
+              </div>
             </Reveal>
           ))}
         </ol>

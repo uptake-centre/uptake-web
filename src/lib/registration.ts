@@ -47,7 +47,7 @@ export function validate(input: RegistrationInput): Errors {
   if (!input.childAge.trim()) e.childAge = "required";
   else {
     const age = normalizeAge(input.childAge);
-    if (!(age >= 7 && age <= 16)) e.childAge = "age";
+    if (!(age >= 6 && age <= 12)) e.childAge = "age";
   }
   if (!input.medium) e.medium = "required";
   if (!input.consent) e.consent = "consent";

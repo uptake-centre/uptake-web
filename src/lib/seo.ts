@@ -27,7 +27,7 @@ export function organizationJsonLd(lang: Lang) {
         inLanguage: ["en", "bn"],
         hasCourseInstance: {
           "@type": "CourseInstance",
-          courseMode: "online",
+          courseMode: ["onsite", "online"],
           courseWorkload: "PT4H30M",
         },
       },

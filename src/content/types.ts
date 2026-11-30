@@ -27,16 +27,23 @@ export type Dict = {
     note: string;
     videoLabel: string;
     videoSoon: string;
+    map: { title: string; address: string; open: string };
   };
   trust: { title: string; text: string }[];
   problems: {
     title: string;
-    items: string[];
+    items: { title: string; text: string }[];
     answerTitle: string;
     answer: string;
     points: string[];
   };
-  method: { title: string; items: { title: string; text: string }[]; cta: string };
+  method: {
+    title: string;
+    sub: string;
+    whyLabel: string;
+    items: { title: string; text: string; why?: string }[];
+    cta: string;
+  };
   demo: { title: string; steps: string[]; note: string };
   resources: { title: string; body: string; body2: string; loop: string[] };
   teachers: {
@@ -89,7 +96,7 @@ export type Dict = {
     whatsapp: string;
     facebook: string;
     linksTitle: string;
-    links: string[];
+    links: { id: string; label: string }[];
     hours: string;
     rights: string;
     /** Developer credit around the ShokherSoft link, so word order fits each language. */

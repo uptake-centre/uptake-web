@@ -29,23 +29,23 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
   return (
     <>
-      <OfferBar t={t} lang={lang} />
+      <OfferBar t={t} />
       <Header t={t} lang={lang} altHref={altHref} />
       <main>
-        <Hero t={t} lang={lang} />
+        <Hero t={t} />
         <TrustStrip t={t} />
         <Problems t={t} />
-        <Method t={t} lang={lang} />
+        <Method t={t} />
         <InsideClass t={t} />
         <Teachers t={t} />
         <Progress t={t} />
-        <Levels t={t} lang={lang} />
-        <Schedule t={t} lang={lang} />
-        <Fees t={t} lang={lang} />
+        <Levels t={t} />
+        <Schedule t={t} />
+        <Fees t={t} />
         <PathwaySafety t={t} />
-        <ParentResources t={t} lang={lang} />
+        <ParentResources t={t} />
         <Faq t={t} />
-        <FinalCta t={t} lang={lang} />
+        <FinalCta t={t} />
       </main>
       <Footer t={t} lang={lang} />
       <FloatingWhatsApp t={t} />

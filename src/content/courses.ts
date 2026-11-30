@@ -2,61 +2,68 @@
 // names, level details and batch times will come from the portal later, so
 // they are not translated. Section titles and marketing copy around them stay
 // in the per-language dictionaries (bn.ts, en.ts).
+// Source: the client's corrected reference site (uptake-lc.netlify.app, Nov 2026).
 
 export type CourseFact = { label: string; value: string };
 export type Level = { name: string; meta: string };
 export type ScheduleSlot = { name: string; times: { day: string; time: string }[] };
 
 export const COURSE = {
-  name: "Live Online English (ages 7-16)",
+  name: "English for Young Learners (ages 6-12)",
   summary:
-    "Each level has 48 core classes (excluding exam preparation and the final exam), 90 minutes each, over 4 months.",
+    "Every course is built on five strands: Listening, Speaking, Reading, Writing and Use of English (grammar, vocabulary and sentence structure). The ages are a guide only: every child takes a short level test and is placed in a batch at their own level.",
   facts: [
     { label: "Classes per week", value: "3" },
-    { label: "Each class", value: "90 minutes" },
+    { label: "Each class", value: "1.5 hours" },
     { label: "Students per batch", value: "Max 16" },
-    { label: "Length of a level", value: "4 months" },
-    { label: "Levels per year", value: "2" },
-    { label: "Core classes per level", value: "48 (72 hours)" },
-    { label: "Skills", value: "Speaking, Listening, Reading, Writing" },
-    { label: "Admission", value: "Through a free Level Check" },
+    { label: "Ages", value: "6-12" },
+    { label: "Courses", value: "4 (Foundation to Flyers)" },
+    { label: "Where", value: "Aftabnagar campus or online" },
+    { label: "Certificate", value: "Cambridge English" },
+    { label: "Admission", value: "Through a short level test" },
   ] satisfies CourseFact[],
 };
 
-export const LEVEL_WORD = "Level";
+export const LEVEL_WORD = "Course";
 
 export const LEVELS: Level[] = [
-  "Foundation",
-  "Builder",
-  "Confidence",
-  "Fluency",
-  "Advanced",
-  "Mastery",
-].map((name) => ({ name, meta: "4 months, 48 classes, 72 hours" }));
+  { name: "Foundation", meta: "Ages 6–7 · 5 months · 1 level · Letters, sounds and first words" },
+  { name: "Starters", meta: "Ages 7–8 · 10 months · 2 levels · Cambridge English Starters" },
+  { name: "Movers", meta: "Ages 8–10 · 10 months · 2 levels · Cambridge English Movers" },
+  { name: "Flyers", meta: "Ages 9–12 · 10 months · 2 levels · Cambridge English Flyers" },
+];
 
+// Days, not batch times: the third day and the time are set per batch.
 export const SCHEDULE_SLOTS: ScheduleSlot[] = [
   {
-    name: "Morning",
+    name: "Day 1",
     times: [
-      { day: "Fri", time: "9:00-10:30 am" },
-      { day: "Sat", time: "9:00-10:30 am" },
-      { day: "Tue", time: "7:30-9:00 pm" },
+      { day: "Day", time: "Friday" },
+      { day: "Class", time: "1.5 hours" },
     ],
   },
   {
-    name: "Afternoon",
+    name: "Day 2",
     times: [
-      { day: "Fri", time: "3:00-4:30 pm" },
-      { day: "Sat", time: "3:00-4:30 pm" },
-      { day: "Tue", time: "7:30-9:00 pm" },
+      { day: "Day", time: "Saturday" },
+      { day: "Class", time: "1.5 hours" },
     ],
   },
   {
-    name: "Evening",
+    name: "Day 3",
     times: [
-      { day: "Fri", time: "7:30-9:00 pm" },
-      { day: "Sat", time: "7:30-9:00 pm" },
-      { day: "Tue", time: "7:30-9:00 pm" },
+      { day: "Day", time: "Mon / Tue / Wed / Thu" },
+      { day: "Class", time: "1.5 hours" },
     ],
   },
 ];
+
+/** Options for the registration form's class-type field. */
+export const CLASS_MODES = ["Campus (Aftabnagar)", "Online"];
+
+/** Campus location (the client's Google Maps pin). */
+export const CAMPUS = {
+  address: "House 13, Main Road, Block G, Aftabnagar, Dhaka",
+  mapUrl: "https://maps.app.goo.gl/1aMbSRjiGPHox2FTA",
+  embedUrl: "https://maps.google.com/maps?q=23.7647674,90.4469469&z=16&output=embed",
+};

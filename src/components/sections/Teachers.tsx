@@ -11,6 +11,8 @@ export default function Teachers({ t }: { t: Dict }) {
         <h2 className="h2 max-w-2xl">{t.teachers.title}</h2>
       </Reveal>
 
+      {/* Teacher cards show once real profiles are added to the dictionaries. */}
+      {t.teachers.people.length ? (
       <div className="mt-12 grid gap-5 md:grid-cols-2">
         {t.teachers.people.map((p, i) => (
           <Reveal key={p.name} delay={i * 0.08} className="flex flex-col rounded-panel border border-line bg-surface p-7 md:p-8">
@@ -49,8 +51,9 @@ export default function Teachers({ t }: { t: Dict }) {
           </Reveal>
         ))}
       </div>
+      ) : null}
 
-      <Reveal className="mt-16">
+      <Reveal className={t.teachers.people.length ? "mt-16" : "mt-10"}>
         <h3 className="font-display text-xl font-semibold text-ink">{t.teachers.credentialsTitle}</h3>
         <ul className="mt-6 grid gap-x-10 gap-y-4 md:grid-cols-2">
           {t.teachers.credentials.map((c) => (

@@ -1,14 +1,14 @@
-import Link from "next/link";
-import { ArrowRightIcon, MoonStarsIcon, SunHorizonIcon, SunIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRightIcon, CalendarCheckIcon, CalendarDotsIcon, CalendarPlusIcon } from "@phosphor-icons/react/ssr";
 import Reveal from "@/components/ui/Reveal";
-import type { Dict, Lang } from "@/content";
+import type { Dict } from "@/content";
 import { SCHEDULE_SLOTS } from "@/content/courses";
+import { REGISTER_URL } from "@/lib/site";
 
-const ICONS = [SunIcon, SunHorizonIcon, MoonStarsIcon];
+const ICONS = [CalendarCheckIcon, CalendarDotsIcon, CalendarPlusIcon];
 
-// Static for now. Batches and times will come from the portal in phase 2,
+// Static for now: Friday, Saturday and one weekday per batch. Batch times will come from the portal in phase 2,
 // so they are English only (src/content/courses.ts) on both languages.
-export default function Schedule({ t, lang }: { t: Dict; lang: Lang }) {
+export default function Schedule({ t }: { t: Dict }) {
   return (
     <section className="section bg-sunken">
       <div className="container-page">
@@ -41,10 +41,10 @@ export default function Schedule({ t, lang }: { t: Dict; lang: Lang }) {
 
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <p className="max-w-xl text-sm text-ink-mute">{t.schedule.note}</p>
-          <Link href={`/${lang}/register`} className="btn btn-primary self-start md:self-auto">
+          <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn btn-primary self-start md:self-auto">
             {t.schedule.cta}
             <ArrowRightIcon className="size-5" />
-          </Link>
+          </a>
         </div>
       </div>
     </section>

@@ -1,14 +1,13 @@
-import Link from "next/link";
 import { ArrowRightIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import Reveal from "@/components/ui/Reveal";
-import type { Dict, Lang } from "@/content";
+import type { Dict } from "@/content";
 import { COURSE, LEVEL_WORD, LEVELS } from "@/content/courses";
-import { waLink } from "@/lib/site";
+import { REGISTER_URL, waLink } from "@/lib/site";
 
-// Course facts as a quick-scan grid, then the 6 levels as a growing ladder so
+// Course facts as a quick-scan grid, then the courses as a growing ladder so
 // parents see there is a clear path from first words to fluency. Course data
 // (facts, level names and details) is English only on both languages.
-export default function Levels({ t, lang }: { t: Dict; lang: Lang }) {
+export default function Levels({ t }: { t: Dict }) {
   const total = LEVELS.length;
   return (
     <section className="section container-page">
@@ -42,8 +41,10 @@ export default function Levels({ t, lang }: { t: Dict; lang: Lang }) {
             const width = 46 + (54 * i) / (total - 1);
             return (
               <Reveal as="li" key={name} delay={i * 0.06}>
-                <Link
-                  href={`/${lang}/register`}
+                <a
+                  href={REGISTER_URL}
+                  target="_blank"
+                  rel="noopener"
                   aria-label={`${LEVEL_WORD} ${i + 1} ${name}: ${t.levels.register}`}
                   className="group flex items-center justify-between gap-4 rounded-panel border border-line bg-surface px-5 py-4 transition-colors hover:border-accent"
                   style={{ width: `${width}%`, minWidth: "min(100%, 260px)" }}
@@ -56,7 +57,7 @@ export default function Levels({ t, lang }: { t: Dict; lang: Lang }) {
                     <span className="block text-xs text-ink-mute">{meta}</span>
                   </span>
                   <ArrowRightIcon className="size-5 shrink-0 text-ink-mute transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
-                </Link>
+                </a>
               </Reveal>
             );
           })}

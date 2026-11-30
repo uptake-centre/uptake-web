@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FacebookLogoIcon, PhoneIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import BrandMark from "@/components/ui/BrandMark";
 import type { Dict, Lang } from "@/content";
-import { BRAND, displayPhone, displayWhatsApp, FACEBOOK_URL, telLink, waLink } from "@/lib/site";
+import { BRAND, displayPhone, displayWhatsApp, FACEBOOK_URL, REGISTER_URL, telLink, waLink } from "@/lib/site";
 
 export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
   const home = `/${lang}`;
@@ -49,15 +49,14 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
           <h2 className="font-display text-base font-semibold text-ink">{t.footer.linksTitle}</h2>
           <ul className="mt-4 grid gap-3 text-ink-soft">
             <li>
-              <Link href={`${home}/register`} className="hover:text-ink">
+              <a href={REGISTER_URL} target="_blank" rel="noopener" className="hover:text-ink">
                 {t.nav.register}
-              </Link>
+              </a>
             </li>
-            {/* Pages not built yet: link home until they exist. */}
-            {t.footer.links.map((label) => (
-              <li key={label}>
-                <Link href={home} className="hover:text-ink">
-                  {label}
+            {t.footer.links.map((l) => (
+              <li key={l.id}>
+                <Link href={`${home}#${l.id}`} className="hover:text-ink">
+                  {l.label}
                 </Link>
               </li>
             ))}

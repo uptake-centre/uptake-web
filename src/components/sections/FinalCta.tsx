@@ -1,10 +1,9 @@
-import Link from "next/link";
 import { WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import Reveal from "@/components/ui/Reveal";
-import type { Dict, Lang } from "@/content";
-import { waLink } from "@/lib/site";
+import type { Dict } from "@/content";
+import { REGISTER_URL, waLink } from "@/lib/site";
 
-export default function FinalCta({ t, lang }: { t: Dict; lang: Lang }) {
+export default function FinalCta({ t }: { t: Dict }) {
   return (
     <section className="section container-page">
       <Reveal className="mx-auto max-w-3xl text-center">
@@ -14,9 +13,9 @@ export default function FinalCta({ t, lang }: { t: Dict; lang: Lang }) {
             <WhatsappLogoIcon weight="fill" className="size-5" />
             {t.finalCta.primary}
           </a>
-          <Link href={`/${lang}/register`} className="btn btn-secondary">
+          <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn btn-secondary">
             {t.finalCta.secondary}
-          </Link>
+          </a>
         </div>
       </Reveal>
     </section>

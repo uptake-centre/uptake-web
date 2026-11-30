@@ -1,11 +1,10 @@
-import Link from "next/link";
 import { CheckIcon, GiftIcon, InfoIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import Reveal from "@/components/ui/Reveal";
-import type { Dict, Lang } from "@/content";
-import { waLink } from "@/lib/site";
+import type { Dict } from "@/content";
+import { REGISTER_URL, waLink } from "@/lib/site";
 
 // Static fee values for now; will be managed from the portal later.
-export default function Fees({ t, lang }: { t: Dict; lang: Lang }) {
+export default function Fees({ t }: { t: Dict }) {
   return (
     <section id="fees" className="section container-page">
       <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-stretch">
@@ -49,9 +48,9 @@ export default function Fees({ t, lang }: { t: Dict; lang: Lang }) {
           <p className="mt-5 text-sm text-ink-soft">{t.fees.payment}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href={`/${lang}/register`} className="btn btn-primary">
+            <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn btn-primary">
               {t.fees.ctaPrimary}
-            </Link>
+            </a>
             <a href={waLink(t.wa.fees)} target="_blank" rel="noopener" className="btn btn-secondary">
               <WhatsappLogoIcon className="size-5" />
               {t.fees.ctaSecondary}

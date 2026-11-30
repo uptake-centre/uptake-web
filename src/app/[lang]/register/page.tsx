@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon, CheckIcon } from "@phosphor-icons/react/ssr";
 import { DEFAULT_LANG, getDict, isLang } from "@/content";
-import { SCHEDULE_SLOTS } from "@/content/courses";
+import { CLASS_MODES } from "@/content/courses";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import RegistrationForm from "@/components/form/RegistrationForm";
@@ -50,7 +50,7 @@ export default async function RegisterPage({ params }: { params: Promise<{ lang:
             ))}
           </ul>
         </aside>
-        <RegistrationForm f={t.form} slots={SCHEDULE_SLOTS.map((s) => s.name)} lang={lang} waMessage={t.wa.book} />
+        <RegistrationForm f={t.form} slots={CLASS_MODES} lang={lang} waMessage={t.wa.book} />
       </main>
       <Footer t={t} lang={lang} />
     </>

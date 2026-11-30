@@ -1,4 +1,4 @@
-import { CaretRightIcon, ShieldCheckIcon } from "@phosphor-icons/react/ssr";
+import { CaretRightIcon, MapPinAreaIcon } from "@phosphor-icons/react/ssr";
 import Reveal from "@/components/ui/Reveal";
 import type { Dict } from "@/content";
 
@@ -20,7 +20,7 @@ export default function PathwaySafety({ t }: { t: Dict }) {
         </Reveal>
 
         <Reveal delay={0.1} className="rounded-panel bg-accent-soft p-7 md:p-9">
-          <ShieldCheckIcon weight="duotone" className="size-10 text-accent" />
+          <MapPinAreaIcon weight="duotone" className="size-10 text-accent" />
           <h2 className="mt-4 font-display text-2xl leading-snug font-semibold text-ink">{t.safety.title}</h2>
           <ul className="mt-6 grid gap-4">
             {t.safety.items.map((item) => (
