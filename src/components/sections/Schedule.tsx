@@ -1,51 +1,52 @@
-import Link from "next/link";
-import { ArrowRightIcon, MoonStarsIcon, SunHorizonIcon, SunIcon } from "@phosphor-icons/react/ssr";
+import { CalendarDotsIcon, ClockIcon, MoonStarsIcon } from "@phosphor-icons/react/ssr";
 import Reveal from "@/components/ui/Reveal";
-import type { Dict, Lang } from "@/content";
-import { SCHEDULE_SLOTS } from "@/content/courses";
+import type { Dict } from "@/content";
 
-const ICONS = [SunIcon, SunHorizonIcon, MoonStarsIcon];
-
-// Static for now. Batches and times will come from the portal in phase 2,
-// so they are English only (src/content/courses.ts) on both languages.
-export default function Schedule({ t, lang }: { t: Dict; lang: Lang }) {
+// Weekly rhythm: two weekend days plus one weekday chosen per batch.
+export default function Schedule({ t }: { t: Dict }) {
+  const s = t.schedule;
   return (
-    <section className="section bg-sunken">
+    <section className="section border-y border-line bg-surface">
       <div className="container-page">
         <Reveal className="max-w-2xl">
-          <h2 className="h2">{t.schedule.title}</h2>
-          <p className="lead mt-5">{t.schedule.body}</p>
+          <p className="eyebrow">{s.eyebrow}</p>
+          <h2 className="h2 mt-3">{s.title}</h2>
+          <p className="lead mt-5">{s.body}</p>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {SCHEDULE_SLOTS.map((slot, i) => {
-            const Icon = ICONS[i];
-            return (
-              <Reveal key={slot.name} delay={i * 0.08} className="rounded-panel bg-surface p-6">
-                <div className="flex items-center gap-2.5">
-                  <Icon className="size-6 text-accent" />
-                  <h3 className="font-display text-lg font-semibold text-ink">{slot.name}</h3>
-                </div>
-                <dl className="mt-5 grid gap-3">
-                  {slot.times.map((row) => (
-                    <div key={row.day} className="flex items-baseline justify-between gap-4">
-                      <dt className="font-medium text-ink-soft">{row.day}</dt>
-                      <dd className="font-semibold text-ink tabular-nums">{row.time}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </Reveal>
-            );
-          })}
+        <div className="mt-10 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
+          <Reveal className="rounded-panel bg-sunken p-6 md:p-8">
+            <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-ink">
+              <CalendarDotsIcon className="size-6 text-accent" />
+              {s.weekTitle}
+            </h3>
+            <ol className="mt-6 grid gap-3 sm:grid-cols-3">
+              {s.days.map((d) => (
+                <li key={d.label} className="rounded-field bg-surface p-4">
+                  <p lang="en" className="text-xs font-semibold tracking-wide text-accent-ink uppercase">
+                    {d.label}
+                  </p>
+                  <p className="mt-1 font-display text-lg leading-snug font-semibold text-ink">{d.day}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 text-sm text-ink-soft">{s.dayNote}</p>
+          </Reveal>
+
+          <Reveal delay={0.08} className="flex flex-col rounded-panel bg-accent-soft p-6 md:p-8">
+            <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-ink">
+              <ClockIcon className="size-6 text-accent" />
+              {s.lengthTitle}
+            </h3>
+            <p className="mt-5 font-display text-4xl font-semibold text-accent-ink">{s.length}</p>
+            <p className="mt-3 text-ink-soft">{s.lengthNote}</p>
+          </Reveal>
         </div>
 
-        <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <p className="max-w-xl text-sm text-ink-mute">{t.schedule.note}</p>
-          <Link href={`/${lang}/register`} className="btn btn-primary self-start md:self-auto">
-            {t.schedule.cta}
-            <ArrowRightIcon className="size-5" />
-          </Link>
-        </div>
+        <p className="mt-8 flex max-w-2xl gap-2.5 text-sm text-ink-mute">
+          <MoonStarsIcon className="mt-0.5 size-5 shrink-0 text-accent" />
+          {s.note}
+        </p>
       </div>
     </section>
   );

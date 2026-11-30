@@ -1,12 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
-import { PlayIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
+import { CheckCircleIcon, GiftIcon, PlayIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import { BlurText } from "@/components/motion/blur-text";
 import VideoButton from "@/components/ui/VideoButton";
-import type { Dict, Lang } from "@/content";
+import type { Dict } from "@/content";
 import { VIDEOS, waLink } from "@/lib/site";
 
-export default function Hero({ t, lang }: { t: Dict; lang: Lang }) {
+export default function Hero({ t }: { t: Dict }) {
   return (
     <section className="container-page grid items-center gap-12 pt-10 pb-16 md:pt-16 md:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20">
       <div>
@@ -19,15 +18,28 @@ export default function Hero({ t, lang }: { t: Dict; lang: Lang }) {
           className="mt-4 font-display text-[2.25rem] leading-[1.2] font-semibold tracking-[-0.015em] text-ink text-balance sm:text-5xl lg:text-[3.4rem] lg:leading-[1.12]"
         />
         <p className="lead mt-6">{t.hero.subtitle}</p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="btn btn-primary">
-            <WhatsappLogoIcon weight="fill" className="size-5" />
+        <ul className="mt-6 grid gap-2.5">
+          {t.hero.chips.map((c) => (
+            <li key={c} className="flex gap-2.5 font-medium text-ink">
+              <CheckCircleIcon weight="fill" className="mt-0.5 size-5 shrink-0 text-accent" />
+              {c}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-sm font-semibold text-accent-ink">
+          <GiftIcon weight="fill" className="size-4" />
+          {t.hero.offer}
+        </p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a href="#register" className="btn btn-primary">
             {t.hero.primary}
           </a>
-          <Link href={`/${lang}/register`} className="btn btn-secondary">
+          <a href={waLink(t.wa.general)} target="_blank" rel="noopener" className="btn btn-secondary">
+            <WhatsappLogoIcon weight="fill" className="size-5 text-whatsapp" />
             {t.hero.secondary}
-          </Link>
+          </a>
         </div>
+        <p className="mt-4 text-sm text-ink-mute">{t.hero.note}</p>
       </div>
 
       {/* Hero asset: the real sample class. Poster is a placeholder until the
@@ -59,13 +71,6 @@ export default function Hero({ t, lang }: { t: Dict; lang: Lang }) {
             </div>
           </div>
         </VideoButton>
-        <ul className="mt-4 grid grid-cols-3 gap-2 text-center">
-          {t.hero.chips.map((c) => (
-            <li key={c} className="rounded-full bg-sunken px-2 py-2 text-[0.82rem] font-medium text-ink-soft sm:text-sm">
-              {c}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

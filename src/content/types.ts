@@ -10,7 +10,7 @@ export type Dict = {
   nav: {
     links: { id: string; label: string }[];
     register: string;
-    levelCheck: string;
+    whatsapp: string;
     menu: string;
     close: string;
     switchTo: string;
@@ -22,81 +22,92 @@ export type Dict = {
     title: string;
     subtitle: string;
     chips: string[];
+    offer: string;
     primary: string;
     secondary: string;
     note: string;
     videoLabel: string;
     videoSoon: string;
   };
-  trust: { title: string; text: string }[];
-  problems: {
-    title: string;
-    items: string[];
-    answerTitle: string;
-    answer: string;
-    points: string[];
-  };
-  method: { title: string; items: { title: string; text: string }[]; cta: string };
-  demo: { title: string; steps: string[]; note: string };
-  resources: { title: string; body: string; body2: string; loop: string[] };
-  teachers: {
-    title: string;
-    credentialsTitle: string;
-    credentials: string[];
-    people: { name: string; role: string; points: string[]; initials: string }[];
-    videoLabel: string;
-  };
-  progress: { title: string; steps: { title: string; text: string }[] };
-  course: { title: string };
-  levels: {
-    title: string;
-    register: string;
-    helpTitle: string;
-    helpCta: string;
-  };
-  schedule: {
+  stats: { title: string; text: string }[];
+  learn: { eyebrow: string; title: string; sub: string; items: { title: string; text: string }[]; tagline: string };
+  pathway: {
+    eyebrow: string;
     title: string;
     body: string;
-    note: string;
-    cta: string;
+    offeredLabel: string;
+    futureLabel: string;
+    offeredTitle: string;
+    offeredBody: string;
+    sameTitle: string;
+    benefits: { title: string; text: string }[];
+    examNote: string;
   };
-  fees: {
-    badge: string;
+  modes: {
+    campus: { badge: string; title: string; text: string; address: string };
+    online: { badge: string; title: string; text: string };
+  };
+  purpose: {
+    eyebrow: string;
     title: string;
     sub: string;
-    tagline: string;
-    priceLabel: string;
-    scope: string;
-    monthly: string;
-    perMonth: string;
-    upfront: string;
-    upfrontNote: string;
-    points: string[];
-    examNote: string;
-    payment: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
+    whyLabel: string;
+    items: { title: string; text: string; why: string }[];
+    closing: string;
   };
-  pathway: { title: string; body: string; exams: string[] };
-  safety: { title: string; items: string[] };
-  freebie: { title: string; body: string; cta: string };
-  articles: { title: string; items: string[] };
-  faq: { title: string; items: { q: string; a: string }[] };
-  finalCta: { title: string; primary: string; secondary: string };
+  schedule: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    weekTitle: string;
+    days: { label: string; day: string }[];
+    dayNote: string;
+    lengthTitle: string;
+    length: string;
+    lengthNote: string;
+    note: string;
+  };
+  fees: {
+    eyebrow: string;
+    title: string;
+    items: { label: string; value: string }[];
+    payment: string;
+    cta: string;
+    stepsTitle: string;
+    stepsSub: string;
+    steps: { title: string; text: string }[];
+  };
+  faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
+  register: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    offer: string;
+    points: string[];
+    cardTitle: string;
+    cardSub: string;
+    cardBody: string;
+    cta: string;
+    or: string;
+    whatsapp: string;
+    privacy: string;
+  };
+  finalCta: { eyebrow: string; title: string; body: string; primary: string; secondary: string };
   footer: {
     tagline: string;
+    contactTitle: string;
     phone: string;
     whatsapp: string;
     facebook: string;
+    campusTitle: string;
     linksTitle: string;
-    links: string[];
-    hours: string;
     rights: string;
     /** Developer credit around the ShokherSoft link, so word order fits each language. */
     credit: { before: string; after: string };
   };
   video: { soon: string; close: string };
-  wa: { levelCheck: string; fees: string; pdf: string; book: string };
+  /** Prefilled WhatsApp messages. */
+  wa: { general: string; book: string };
   form: {
     title: string;
     intro: string;
