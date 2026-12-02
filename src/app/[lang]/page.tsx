@@ -12,6 +12,7 @@ import InsideClass from "@/components/sections/InsideClass";
 import Teachers from "@/components/sections/Teachers";
 import Progress from "@/components/sections/Progress";
 import Levels from "@/components/sections/Levels";
+import CourseFacts from "@/components/sections/CourseFacts";
 import Schedule from "@/components/sections/Schedule";
 import Fees from "@/components/sections/Fees";
 import PathwaySafety from "@/components/sections/PathwaySafety";
@@ -19,7 +20,8 @@ import ParentResources from "@/components/sections/ParentResources";
 import Faq from "@/components/sections/Faq";
 import FinalCta from "@/components/sections/FinalCta";
 
-// Order (Faysal, 2026-11-30): promise, courses, what they learn, why us,
+// Order (Faysal, 2026-11-30, courses moved up 2026-12-02): promise, courses,
+// highlights, course facts, what they learn, why us,
 // proof (teachers, progress), schedule, price, reassurance.
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -33,8 +35,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <Header t={t} lang={lang} altHref={altHref} />
       <main>
         <Hero t={t} />
-        <TrustStrip t={t} />
         <Levels t={t} />
+        <TrustStrip t={t} />
+        <CourseFacts t={t} />
         <Problems t={t} />
         <Method t={t} />
         <InsideClass t={t} />

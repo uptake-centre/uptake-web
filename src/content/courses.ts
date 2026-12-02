@@ -5,7 +5,7 @@
 // Source: the client's corrected reference site (uptake-lc.netlify.app, Nov 2026).
 
 export type CourseFact = { label: string; value: string };
-export type Level = { name: string; meta: string };
+export type Level = { name: string; ages: string; details: string };
 export type ScheduleSlot = { name: string; times: { day: string; time: string }[] };
 
 export const COURSE = {
@@ -27,10 +27,10 @@ export const COURSE = {
 export const LEVEL_WORD = "Course";
 
 export const LEVELS: Level[] = [
-  { name: "Foundation", meta: "Ages 6–7 · 5 months · 1 level · Letters, sounds and first words" },
-  { name: "Starters", meta: "Ages 7–8 · 10 months · 2 levels · Cambridge English Starters" },
-  { name: "Movers", meta: "Ages 8–10 · 10 months · 2 levels · Cambridge English Movers" },
-  { name: "Flyers", meta: "Ages 9–12 · 10 months · 2 levels · Cambridge English Flyers" },
+  { name: "Foundation", ages: "Ages 6–7", details: "5 months · 1 level · Letters, sounds and first words" },
+  { name: "Starters", ages: "Ages 7–8", details: "10 months · 2 levels · Cambridge English Starters" },
+  { name: "Movers", ages: "Ages 8–10", details: "10 months · 2 levels · Cambridge English Movers" },
+  { name: "Flyers", ages: "Ages 9–12", details: "10 months · 2 levels · Cambridge English Flyers" },
 ];
 
 // Days, not batch times: the third day and the time are set per batch.
