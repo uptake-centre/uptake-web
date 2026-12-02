@@ -2,6 +2,7 @@ import { NotePencilIcon } from "@phosphor-icons/react/ssr";
 import Reveal from "@/components/ui/Reveal";
 import type { Dict } from "@/content";
 import { REGISTER_URL } from "@/lib/site";
+import { tone } from "@/lib/tones";
 
 export default function ParentResources({ t }: { t: Dict }) {
   return (
@@ -15,7 +16,7 @@ export default function ParentResources({ t }: { t: Dict }) {
           href={REGISTER_URL}
           target="_blank"
           rel="noopener"
-          className="btn mt-8 self-start bg-on-accent text-accent-ink hover:opacity-90"
+          className="btn mt-8 self-start bg-white text-[#04161c] hover:bg-white/85"
         >
           {t.freebie.cta}
         </a>
@@ -26,7 +27,7 @@ export default function ParentResources({ t }: { t: Dict }) {
         <ol className="mt-4 divide-y divide-line">
           {t.articles.items.map((a, i) => (
             <li key={a} className="flex items-start gap-4 py-4 text-ink">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft font-display text-sm font-semibold text-accent-ink">
+              <span className={`grid size-8 shrink-0 place-items-center rounded-full bg-tone-soft font-display text-sm font-semibold text-tone-ink ${tone(i)}`}>
                 {i + 1}
               </span>
               <span className="pt-1 font-medium">{a}</span>

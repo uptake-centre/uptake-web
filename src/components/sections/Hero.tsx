@@ -1,15 +1,18 @@
 import Image from "next/image";
 import { ArrowUpRightIcon, MapPinIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import CampusMap from "@/components/ui/CampusMap";
+import FruitShapes from "@/components/ui/FruitShapes";
 import { BlurText } from "@/components/motion/blur-text";
 import type { Dict } from "@/content";
 import { CAMPUS } from "@/content/courses";
 import { REGISTER_URL, waLink } from "@/lib/site";
+import { tone } from "@/lib/tones";
 
 export default function Hero({ t }: { t: Dict }) {
   return (
     <section className="container-page grid grid-cols-1 items-center gap-12 pt-10 pb-16 md:pt-16 md:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20">
-      <div className="min-w-0">
+      <div className="relative min-w-0">
+        <FruitShapes />
         {/* Cambridge badge. Logos sit on white in both themes, as Cambridge's artwork expects. */}
         <div className="mb-7 inline-flex items-center gap-4 rounded-panel border border-line bg-white px-5 py-3 shadow-[0_6px_20px_-12px_rgb(0_0_0/0.25)]">
           <Image
@@ -30,16 +33,18 @@ export default function Hero({ t }: { t: Dict }) {
             className="h-12 w-auto sm:h-14"
           />
         </div>
-        <p className="text-sm font-semibold text-accent-ink">{t.hero.eyebrow}</p>
+        <p className="relative flex w-fit rounded-full bg-accent-soft px-3.5 py-1 text-sm font-semibold text-accent-ink">
+          {t.hero.eyebrow}
+        </p>
         <BlurText
           as="h1"
           trigger="mount"
           text={t.hero.title}
           stagger={0.06}
-          className="mt-4 font-display text-[1.85rem] leading-[1.25] min-[400px]:text-[2.25rem] min-[400px]:leading-[1.2] font-semibold tracking-[-0.015em] text-ink text-balance sm:text-5xl lg:text-[3.4rem] lg:leading-[1.12]"
+          className="relative mt-4 font-display text-[1.85rem] leading-[1.25] min-[400px]:text-[2.25rem] min-[400px]:leading-[1.2] font-semibold tracking-[-0.015em] text-ink text-balance sm:text-5xl lg:text-[3.4rem] lg:leading-[1.12]"
         />
-        <p className="lead mt-6">{t.hero.subtitle}</p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+        <p className="lead relative mt-6">{t.hero.subtitle}</p>
+        <div className="relative mt-9 flex flex-col gap-3 sm:flex-row">
           <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="btn btn-primary">
             <WhatsappLogoIcon weight="fill" className="size-5" />
             {t.hero.primary}
@@ -80,8 +85,11 @@ export default function Hero({ t }: { t: Dict }) {
           </a>
         </div>
         <ul className="mt-4 grid grid-cols-3 gap-2 text-center">
-          {t.hero.chips.map((c) => (
-            <li key={c} className="rounded-full bg-sunken px-2 py-2 text-[0.82rem] font-medium text-ink-soft sm:text-sm">
+          {t.hero.chips.map((c, i) => (
+            <li
+              key={c}
+              className={`rounded-full bg-tone-soft px-2 py-2 text-[0.82rem] font-semibold text-tone-ink sm:text-sm ${tone(i)}`}
+            >
               {c}
             </li>
           ))}

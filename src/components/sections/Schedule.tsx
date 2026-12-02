@@ -3,6 +3,7 @@ import Reveal from "@/components/ui/Reveal";
 import type { Dict } from "@/content";
 import { SCHEDULE_SLOTS } from "@/content/courses";
 import { REGISTER_URL } from "@/lib/site";
+import { tone } from "@/lib/tones";
 
 const ICONS = [CalendarCheckIcon, CalendarDotsIcon, CalendarPlusIcon];
 
@@ -21,9 +22,11 @@ export default function Schedule({ t }: { t: Dict }) {
           {SCHEDULE_SLOTS.map((slot, i) => {
             const Icon = ICONS[i];
             return (
-              <Reveal key={slot.name} delay={i * 0.08} className="rounded-panel bg-surface p-6">
+              <Reveal key={slot.name} delay={i * 0.08} className={`rounded-panel border-t-4 border-tone bg-surface p-6 ${tone(i)}`}>
                 <div className="flex items-center gap-2.5">
-                  <Icon className="size-6 text-accent" />
+                  <span className="grid size-10 place-items-center rounded-full bg-tone-soft text-tone-ink">
+                    <Icon weight="duotone" className="size-[22px]" />
+                  </span>
                   <h3 className="font-display text-lg font-semibold text-ink">{slot.name}</h3>
                 </div>
                 <dl className="mt-5 grid gap-3">

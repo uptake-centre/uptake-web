@@ -69,7 +69,7 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
             the last line for them instead of letting them cover it. */}
         <div className="container-page flex flex-col items-start gap-2 pt-6 pb-24 text-left text-sm text-ink-mute md:flex-row md:items-center md:justify-between md:gap-12 md:pb-6">
           <p>
-            © {new Date().getFullYear()} <span className="font-semibold text-accent-strong dark:text-accent">{BRAND}</span>. {t.footer.rights}
+            © {new Date().getFullYear()} <span className="font-semibold text-accent-ink">{BRAND}</span>. {t.footer.rights}
           </p>
           <p className="md:text-right">
             {t.footer.credit.before}
@@ -78,7 +78,7 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
               target="_blank"
               rel="noopener"
               lang="en"
-              className="font-extrabold text-accent-strong underline-offset-2 hover:text-accent-ink hover:underline dark:text-accent dark:hover:text-accent-strong"
+              className="font-extrabold text-accent-ink underline-offset-2 hover:underline"
             >
               ShokherSoft
             </a>
