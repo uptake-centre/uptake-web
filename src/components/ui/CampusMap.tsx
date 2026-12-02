@@ -2,7 +2,8 @@
   Hand-drawn campus map for the hero card, in place of the Google Maps embed.
   An illustration, not a survey: it shows the canal and bridge from Rampura,
   Aftabnagar's lettered blocks and the Main Road, with the pin on Block G.
-  Colours come from the theme tokens, so it follows light and dark mode.
+  It always uses the light palette, also in dark mode, so it reads like a
+  printed map; the tokens below pin the light values for this SVG only.
   The "Open in Google Maps" strip under it links to the real map.
 */
 
@@ -21,9 +22,23 @@ const ROWS: { y: number; h: number; letters: string[] }[] = [
 
 const PARK = { col: 2, row: 3 };
 
+// Light theme values from globals.css, scoped to the map.
+const LIGHT = {
+  "--page": "#fafafa",
+  "--surface": "#ffffff",
+  "--sunken": "#f2f3f2",
+  "--ink": "#17191a",
+  "--ink-soft": "#3f4447",
+  "--ink-mute": "#63696d",
+  "--line": "#e3e5e4",
+  "--accent": "#0e8eb3",
+  "--accent-soft": "#e3f6fb",
+  "--accent-ink": "#0a6a8a",
+} as React.CSSProperties;
+
 export default function CampusMap({ label, className }: { label: string; className?: string }) {
   return (
-    <svg viewBox="0 0 400 290" role="img" aria-label={label} className={className} preserveAspectRatio="xMidYMid slice">
+    <svg viewBox="0 0 400 290" role="img" aria-label={label} className={className} style={LIGHT} preserveAspectRatio="xMidYMid slice">
       <defs>
         <clipPath id="cm-clip">
           <rect width="400" height="290" />
