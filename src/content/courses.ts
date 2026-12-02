@@ -65,5 +65,4 @@ export const CLASS_MODES = ["Campus (Aftabnagar)", "Online"];
 export const CAMPUS = {
   address: "House 13, Main Road, Block G, Aftabnagar, Dhaka",
   mapUrl: "https://maps.app.goo.gl/1aMbSRjiGPHox2FTA",
-  embedUrl: "https://maps.google.com/maps?q=23.7647674,90.4469469&z=16&output=embed",
 };

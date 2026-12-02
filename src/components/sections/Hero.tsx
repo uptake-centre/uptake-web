@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRightIcon, MapPinIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
+import CampusMap from "@/components/ui/CampusMap";
 import { BlurText } from "@/components/motion/blur-text";
 import type { Dict } from "@/content";
 import { CAMPUS } from "@/content/courses";
@@ -49,15 +50,12 @@ export default function Hero({ t }: { t: Dict }) {
         </div>
       </div>
 
-      {/* Hero asset: the campus location (the client's Google Maps pin). */}
+      {/* Hero asset: a drawn map of the campus location; the strip below opens the client's Google Maps pin. */}
       <div>
         <div className="overflow-hidden rounded-panel border border-line bg-surface">
-          <iframe
-            src={CAMPUS.embedUrl}
-            title={t.hero.map.title}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="block aspect-[4/3] w-full border-0 bg-sunken sm:aspect-[4/2.9]"
+          <CampusMap
+            label={`${t.hero.map.title}, ${t.hero.map.address}`}
+            className="block aspect-[4/3] w-full bg-sunken sm:aspect-[4/2.9]"
           />
           <a
             href={CAMPUS.mapUrl}
