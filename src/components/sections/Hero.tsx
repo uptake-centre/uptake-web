@@ -43,48 +43,48 @@ export default function Hero({ t }: { t: Dict }) {
 
       {/* Hero asset: the Cambridge banner and Uptake's three key points.
           The campus map lives in its own section lower on the page. */}
-      <div className="relative">
-        {/* Chunky fruit blocks peeking out behind the card. */}
-        <span aria-hidden className="absolute -top-4 -left-4 size-24 rounded-[28px] bg-mango sm:-top-6 sm:-left-6 sm:size-32" />
-        <span aria-hidden className="absolute -right-4 bottom-10 size-20 rounded-full bg-blueberry sm:-right-6 sm:size-28" />
-        <div className="relative overflow-hidden rounded-panel border-4 border-white bg-surface text-ink shadow-[0_10px_0_rgb(4_22_28/0.18)]">
-          {/* Cambridge banner. Logos sit on white, as Cambridge's artwork expects. */}
-          <div className="flex items-center justify-center gap-5 border-b border-line bg-white px-5 py-6 sm:gap-7 sm:px-8 sm:py-7">
-            <Image
-              src="/images/cambridge-english-qualifications.webp"
-              alt="We prepare for Cambridge English Qualifications"
-              width={1078}
-              height={450}
-              priority
-              className="h-12 w-auto sm:h-16"
-            />
-            <span aria-hidden className="h-12 w-px bg-[#e5e5e5] sm:h-16" />
-            <Image
-              src="/images/cambridge-assessment-english.png"
-              alt="Cambridge Assessment English"
-              width={1009}
-              height={1385}
-              priority
-              className="h-14 w-auto sm:h-[4.5rem]"
-            />
-          </div>
-          <ul className="grid gap-1 p-3 sm:p-4">
-            {t.hero.points.map((p, i) => {
-              const Icon = POINT_ICONS[i];
-              return (
-                <li key={p.title} className={`flex items-start gap-4 rounded-field px-3 py-3.5 sm:px-4 sm:py-4 ${tone(i)}`}>
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-tone-solid text-on-tone shadow-[0_3px_0_rgb(4_22_28/0.18)]">
-                    <Icon weight="fill" className="size-6" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-display text-[1.05rem] leading-snug font-bold text-ink">{p.title}</span>
-                    <span className="mt-1 block text-[0.92rem] leading-snug text-ink-soft">{p.text}</span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+      <div className="relative grid gap-4 sm:gap-5">
+        {/* Cambridge badge: a compact white pill, since Cambridge's logo
+            artwork expects a white ground. */}
+        <div className="flex w-fit items-center gap-4 rounded-panel bg-white px-5 py-3 shadow-[0_5px_0_rgb(4_22_28/0.18)] sm:gap-5 sm:px-6 sm:py-3.5">
+          <Image
+            src="/images/cambridge-english-qualifications.webp"
+            alt="We prepare for Cambridge English Qualifications"
+            width={1078}
+            height={450}
+            priority
+            className="h-10 w-auto sm:h-12"
+          />
+          <span aria-hidden className="h-10 w-px bg-[#e5e5e5] sm:h-12" />
+          <Image
+            src="/images/cambridge-assessment-english.png"
+            alt="Cambridge Assessment English"
+            width={1009}
+            height={1385}
+            priority
+            className="h-12 w-auto sm:h-14"
+          />
         </div>
+        {/* The three key points, each its own solid fruit-colour tile. */}
+        <ul className="grid gap-3 sm:gap-4">
+          {t.hero.points.map((p, i) => {
+            const Icon = POINT_ICONS[i];
+            return (
+              <li
+                key={p.title}
+                className={`flex items-center gap-4 rounded-panel bg-tone-solid px-5 py-5 text-on-tone shadow-[0_5px_0_rgb(4_22_28/0.18)] sm:gap-5 sm:px-6 sm:py-6 ${tone(i)}`}
+              >
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-on-tone text-tone-solid sm:size-14">
+                  <Icon weight="fill" className="size-6 sm:size-7" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-display text-[1.05rem] leading-snug font-bold sm:text-lg">{p.title}</span>
+                  <span className="mt-1 block text-[0.92rem] leading-snug opacity-90 sm:text-[0.98rem]">{p.text}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
       </div>
       <Wave className="-mb-px text-page" />
