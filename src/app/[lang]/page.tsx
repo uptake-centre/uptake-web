@@ -18,11 +18,12 @@ import Fees from "@/components/sections/Fees";
 import PathwaySafety from "@/components/sections/PathwaySafety";
 import ParentResources from "@/components/sections/ParentResources";
 import Faq from "@/components/sections/Faq";
+import CampusLocation from "@/components/sections/CampusLocation";
 import FinalCta from "@/components/sections/FinalCta";
 
 // Order (Faysal, 2026-11-30, courses moved up 2026-12-02): promise, courses,
 // highlights, course facts, what they learn, why us,
-// proof (teachers, progress), schedule, price, reassurance.
+// proof (teachers, progress), schedule, price, reassurance, campus map.
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
@@ -48,6 +49,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <PathwaySafety t={t} />
         <ParentResources t={t} />
         <Faq t={t} />
+        <CampusLocation t={t} />
         <FinalCta t={t} />
       </main>
       <Footer t={t} lang={lang} />

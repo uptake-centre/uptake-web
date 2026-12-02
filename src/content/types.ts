@@ -22,14 +22,15 @@ export type Dict = {
     eyebrow: string;
     title: string;
     subtitle: string;
-    chips: string[];
     primary: string;
     secondary: string;
     note: string;
     videoLabel: string;
     videoSoon: string;
+    points: { title: string; text: string }[];
     map: { title: string; address: string; open: string };
   };
+  location: { title: string; body: string };
   trust: { title: string; text: string }[];
   problems: {
     title: string;

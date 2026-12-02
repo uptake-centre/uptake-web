@@ -32,13 +32,21 @@ const en: Dict = {
     eyebrow: "English for Young Learners, ages 6-12",
     title: "Help your child stay ahead in a competitive world",
     subtitle: "English courses for children aged 6 to 12. Classes in person at our Aftabnagar campus, or online from anywhere in the country.",
-    chips: ["Cambridge certificate", "Speaking every class", "Project-based"],
     primary: "Book a free class",
     secondary: "Register today",
     note: "Every child takes a level test and is placed in the course that fits their level.",
     videoLabel: "Watch a 1-minute sample class",
     videoSoon: "Sample class video coming soon",
+    points: [
+      { title: "Internationally recognised Cambridge English certificate", text: "Certified teachers and a recognised certificate" },
+      { title: "Speaking in every class", text: "Max 16 students per batch, so everyone speaks" },
+      { title: "Project-based learning", text: "Projects, group activities and presentations under direct supervision" },
+    ],
     map: { title: "Aftabnagar campus", address: "House 13, Main Road, Block G, Aftabnagar, Dhaka", open: "Open in Google Maps" },
+  },
+  location: {
+    title: "Our campus",
+    body: "Classes in person at our Aftabnagar campus, or online from anywhere in the country.",
   },
   trust: [
     { title: "Max 16 students", text: "Per batch, so everyone speaks" },

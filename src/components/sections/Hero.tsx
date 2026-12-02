@@ -1,13 +1,13 @@
 import Image from "next/image";
-import { ArrowUpRightIcon, MapPinIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
-import CampusMap from "@/components/ui/CampusMap";
+import { CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 import FruitShapes from "@/components/ui/FruitShapes";
 import Doodles, { Wave } from "@/components/ui/Doodles";
 import { BlurText } from "@/components/motion/blur-text";
 import type { Dict } from "@/content";
-import { CAMPUS } from "@/content/courses";
 import { REGISTER_URL, waLink } from "@/lib/site";
 import { tone } from "@/lib/tones";
+
+const POINT_ICONS = [CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon];
 
 export default function Hero({ t }: { t: Dict }) {
   // A solid cyan band with white doodles and a wavy bottom edge (idea from a
@@ -19,26 +19,6 @@ export default function Hero({ t }: { t: Dict }) {
       <div className="container-page relative grid grid-cols-1 items-center gap-12 pt-10 pb-12 md:pt-16 md:pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20">
       <div className="relative min-w-0">
         <FruitShapes />
-        {/* Cambridge badge. Logos sit on white in both themes, as Cambridge's artwork expects. */}
-        <div className="mb-7 inline-flex items-center gap-4 rounded-panel border border-line bg-white px-5 py-3 shadow-[0_6px_20px_-12px_rgb(0_0_0/0.25)]">
-          <Image
-            src="/images/cambridge-english-qualifications.webp"
-            alt="We prepare for Cambridge English Qualifications"
-            width={1078}
-            height={450}
-            priority
-            className="h-10 w-auto sm:h-12"
-          />
-          <span aria-hidden className="h-10 w-px bg-[#e5e5e5] sm:h-12" />
-          <Image
-            src="/images/cambridge-assessment-english.png"
-            alt="Cambridge Assessment English"
-            width={1009}
-            height={1385}
-            priority
-            className="h-12 w-auto sm:h-14"
-          />
-        </div>
         <p className="relative flex w-fit rounded-full bg-white px-3.5 py-1 text-sm font-bold text-[#04161c] shadow-[0_3px_0_rgb(4_22_28/0.25)]">
           {t.hero.eyebrow}
         </p>
@@ -61,49 +41,50 @@ export default function Hero({ t }: { t: Dict }) {
         </div>
       </div>
 
-      {/* Hero asset: a drawn map of the campus location; the strip below opens the client's Google Maps pin. */}
+      {/* Hero asset: the Cambridge banner and Uptake's three key points.
+          The campus map lives in its own section lower on the page. */}
       <div className="relative">
-        {/* Chunky fruit blocks peeking out behind the map card. */}
+        {/* Chunky fruit blocks peeking out behind the card. */}
         <span aria-hidden className="absolute -top-4 -left-4 size-24 rounded-[28px] bg-mango sm:-top-6 sm:-left-6 sm:size-32" />
         <span aria-hidden className="absolute -right-4 bottom-10 size-20 rounded-full bg-blueberry sm:-right-6 sm:size-28" />
-        <div className="relative overflow-hidden rounded-panel border-4 border-white bg-surface shadow-[0_10px_0_rgb(4_22_28/0.18)]">
-          <CampusMap
-            label={`${t.hero.map.title}, ${t.hero.map.address}`}
-            className="block aspect-[4/3] w-full bg-sunken sm:aspect-[4/2.9]"
-          />
-          <a
-            href={CAMPUS.mapUrl}
-            target="_blank"
-            rel="noopener"
-            className="group flex items-center gap-3 border-t border-line px-4 py-3.5 transition-colors hover:bg-sunken"
-          >
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-ink">
-              <MapPinIcon weight="fill" className="size-5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-semibold text-ink">{t.hero.map.title}</span>
-              <span lang="en" className="block text-sm text-ink-mute">
-                {t.hero.map.address}
-              </span>
-            </span>
-            <span className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-accent-ink sm:inline-flex">
-              {t.hero.map.open}
-              <ArrowUpRightIcon className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </span>
-            <ArrowUpRightIcon aria-hidden className="size-5 shrink-0 text-accent-ink sm:hidden" />
-          </a>
+        <div className="relative overflow-hidden rounded-panel border-4 border-white bg-surface text-ink shadow-[0_10px_0_rgb(4_22_28/0.18)]">
+          {/* Cambridge banner. Logos sit on white, as Cambridge's artwork expects. */}
+          <div className="flex items-center justify-center gap-5 border-b border-line bg-white px-5 py-6 sm:gap-7 sm:px-8 sm:py-7">
+            <Image
+              src="/images/cambridge-english-qualifications.webp"
+              alt="We prepare for Cambridge English Qualifications"
+              width={1078}
+              height={450}
+              priority
+              className="h-12 w-auto sm:h-16"
+            />
+            <span aria-hidden className="h-12 w-px bg-[#e5e5e5] sm:h-16" />
+            <Image
+              src="/images/cambridge-assessment-english.png"
+              alt="Cambridge Assessment English"
+              width={1009}
+              height={1385}
+              priority
+              className="h-14 w-auto sm:h-[4.5rem]"
+            />
+          </div>
+          <ul className="grid gap-1 p-3 sm:p-4">
+            {t.hero.points.map((p, i) => {
+              const Icon = POINT_ICONS[i];
+              return (
+                <li key={p.title} className={`flex items-start gap-4 rounded-field px-3 py-3.5 sm:px-4 sm:py-4 ${tone(i)}`}>
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-tone-solid text-on-tone shadow-[0_3px_0_rgb(4_22_28/0.18)]">
+                    <Icon weight="fill" className="size-6" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-display text-[1.05rem] leading-snug font-bold text-ink">{p.title}</span>
+                    <span className="mt-1 block text-[0.92rem] leading-snug text-ink-soft">{p.text}</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        <ul className="relative mt-4 grid grid-cols-3 gap-2 text-center">
-          {t.hero.chips.map((c, i) => (
-            <li
-              key={c}
-              className={`rounded-full bg-tone-solid px-2 py-2 text-[0.82rem] font-bold text-on-tone sm:text-sm ${tone(i)}`}
-            >
-              {c}
-            </li>
-          ))}
-        </ul>
-
       </div>
       </div>
       <Wave className="-mb-px text-page" />
