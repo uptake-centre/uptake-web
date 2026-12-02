@@ -16,7 +16,7 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
       <Doodles set="footer" className="text-white/50" />
       <div className="container-page relative grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
-          <span className="inline-flex rounded-panel bg-surface px-4 py-3 shadow-[0_4px_0_rgb(0_0_0/0.15)]">
+          <span className="inline-flex rounded-panel bg-surface px-6 py-4 shadow-[0_4px_0_rgb(0_0_0/0.15)]">
             <BrandMark />
           </span>
           <p className="mt-4 text-on-mango">{t.footer.tagline}</p>
