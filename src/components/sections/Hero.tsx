@@ -19,9 +19,11 @@ export default function Hero({ t }: { t: Dict }) {
       <div className="container-page relative grid grid-cols-1 items-center gap-12 pt-10 pb-12 md:pt-16 md:pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20">
       <div className="relative min-w-0">
         <FruitShapes />
-        <p className="relative flex w-fit rounded-full bg-white px-3.5 py-1 text-sm font-bold text-[#04161c] shadow-[0_3px_0_rgb(4_22_28/0.25)]">
+        <p className="relative flex w-fit rounded-full bg-white px-3.5 py-1 text-sm font-bold text-on-accent shadow-[0_3px_0_rgb(4_22_28/0.25)]">
           {t.hero.eyebrow}
         </p>
+        {/* On phones the Cambridge badge sits up top, right under the eyebrow. */}
+        <CambridgeBadge className="relative mt-5 flex lg:hidden" />
         <BlurText
           as="h1"
           trigger="mount"
@@ -31,11 +33,11 @@ export default function Hero({ t }: { t: Dict }) {
         />
         <p className="lead relative mt-6 !text-on-accent">{t.hero.subtitle}</p>
         <div className="relative mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="btn bg-[#17191a] text-white shadow-[0_4px_0_rgb(0_0_0/0.35)] hover:bg-black">
+          <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="btn bg-on-accent text-white shadow-[0_4px_0_rgb(4_22_28/0.3)] hover:bg-[#071a33]">
             <WhatsappLogoIcon weight="fill" className="size-5" />
             {t.hero.primary}
           </a>
-          <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn bg-white text-[#17191a] shadow-[0_4px_0_rgb(4_22_28/0.25)] hover:bg-white/90">
+          <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn bg-white text-on-accent shadow-[0_4px_0_rgb(4_22_28/0.25)] hover:bg-white/90">
             {t.hero.secondary}
           </a>
         </div>
@@ -44,27 +46,7 @@ export default function Hero({ t }: { t: Dict }) {
       {/* Hero asset: the Cambridge banner and Uptake's three key points.
           The campus map lives in its own section lower on the page. */}
       <div className="relative grid gap-4 sm:gap-5">
-        {/* Cambridge badge: a compact white pill, since Cambridge's logo
-            artwork expects a white ground. */}
-        <div className="flex w-fit items-center gap-4 rounded-panel bg-white px-5 py-3 shadow-[0_5px_0_rgb(4_22_28/0.18)] sm:gap-5 sm:px-6 sm:py-3.5">
-          <Image
-            src="/images/cambridge-english-qualifications.webp"
-            alt="We prepare for Cambridge English Qualifications"
-            width={1078}
-            height={450}
-            priority
-            className="h-10 w-auto sm:h-12"
-          />
-          <span aria-hidden className="h-10 w-px bg-[#e5e5e5] sm:h-12" />
-          <Image
-            src="/images/cambridge-assessment-english.png"
-            alt="Cambridge Assessment English"
-            width={1009}
-            height={1385}
-            priority
-            className="h-12 w-auto sm:h-14"
-          />
-        </div>
+        <CambridgeBadge className="hidden lg:flex" />
         {/* The three key points, each its own solid fruit-colour tile. */}
         <ul className="grid gap-3 sm:gap-4">
           {t.hero.points.map((p, i) => {
@@ -89,5 +71,31 @@ export default function Hero({ t }: { t: Dict }) {
       </div>
       <Wave className="-mb-px text-page" />
     </section>
+  );
+}
+
+// Cambridge badge: a compact white pill, since Cambridge's logo artwork expects
+// a white ground. Shown under the eyebrow on phones and above the points on desktop.
+function CambridgeBadge({ className = "" }: { className?: string }) {
+  return (
+    <div className={`w-fit items-center gap-4 rounded-panel bg-white px-5 py-3 shadow-[0_5px_0_rgb(4_22_28/0.18)] sm:gap-5 sm:px-6 sm:py-3.5 ${className}`}>
+      <Image
+        src="/images/cambridge-english-qualifications.webp"
+        alt="We prepare for Cambridge English Qualifications"
+        width={1078}
+        height={450}
+        priority
+        className="h-10 w-auto sm:h-12"
+      />
+      <span aria-hidden className="h-10 w-px bg-[#e5e5e5] sm:h-12" />
+      <Image
+        src="/images/cambridge-assessment-english.png"
+        alt="Cambridge Assessment English"
+        width={1009}
+        height={1385}
+        priority
+        className="h-12 w-auto sm:h-14"
+      />
+    </div>
   );
 }

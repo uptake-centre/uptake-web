@@ -12,11 +12,11 @@ export default function FinalCta({ t }: { t: Dict }) {
         <span aria-hidden className="absolute top-6 right-10 size-6 rounded-full bg-lime" />
         <h2 className="h2 relative mx-auto max-w-3xl !text-on-accent">{t.finalCta.title}</h2>
         <div className="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href={waLink(t.wa.book)} target="_blank" rel="noopener" className="btn bg-[#17191a] text-white hover:bg-black">
+          <a href={waLink(t.wa.book)} target="_blank" rel="noopener" className="btn bg-on-accent text-white hover:bg-[#071a33]">
             <WhatsappLogoIcon weight="fill" className="size-5" />
             {t.finalCta.primary}
           </a>
-          <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn bg-white text-[#17191a] hover:bg-white/85">
+          <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn bg-white text-on-accent hover:bg-white/85">
             {t.finalCta.secondary}
           </a>
         </div>

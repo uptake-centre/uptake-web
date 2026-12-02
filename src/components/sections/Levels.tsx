@@ -32,7 +32,7 @@ export default function Levels({ t }: { t: Dict }) {
           <Reveal delay={0.06}>
             <div className="tone-mango rounded-panel bg-tone-solid p-6 text-on-tone">
               <p className="font-semibold">{t.levels.helpTitle}</p>
-              <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="btn mt-5 bg-[#17191a] text-white hover:bg-black">
+              <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="btn mt-5 bg-on-accent text-white hover:bg-[#071a33]">
                 <WhatsappLogoIcon weight="fill" className="size-5" />
                 {t.levels.helpCta}
               </a>

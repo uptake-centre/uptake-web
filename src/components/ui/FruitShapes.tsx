@@ -37,7 +37,7 @@ export default function FruitShapes() {
           strokeLinecap="round"
         />
       </svg>
-      <svg viewBox="0 0 40 20" className="absolute -bottom-5 right-[12%] h-6 w-12 text-blueberry sm:-bottom-7">
+      <svg viewBox="0 0 40 20" className="absolute -bottom-7 right-[12%] hidden h-6 w-12 text-blueberry sm:block">
         <circle cx="6" cy="10" r="5" fill="currentColor" />
         <circle cx="20" cy="6" r="4" fill="currentColor" opacity=".7" />
         <circle cx="32" cy="12" r="5" fill="currentColor" opacity=".45" />
