@@ -6,7 +6,8 @@ import { BRAND } from "@/lib/site";
 // both lines are exactly the same width (textLength) and the block is exactly
 // the logo's height: the top of UPTAKE's capitals lines up with the top of the
 // mark and the baseline of LEARNING CENTRE with its bottom. It scales with the
-// mark, so changing the h-* class on both keeps the lockup aligned.
+// mark, so changing the h-* class on both keeps the lockup aligned. The outer
+// padding and the gap give the lockup room to breathe wherever it sits.
 //
 // Geometry in viewBox units (1 unit = 1px at h-11): Noto Sans capitals are
 // 0.714em tall, so a 37.8 size gives 27-unit caps and 15.4 gives 11-unit caps,
@@ -16,13 +17,13 @@ const W = 145;
 
 export default function BrandMark({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span className={`inline-flex items-center gap-3.5 px-1 py-1.5 ${className}`}>
       <Image src="/images/uptake-mark.png" alt="" aria-hidden width={263} height={369} priority className="h-11 w-auto" />
       <span className="sr-only">{BRAND}</span>
       <svg
         aria-hidden
         viewBox={`0 0 ${W} ${H}`}
-        className="h-11 w-auto overflow-visible font-display"
+        className="h-11 w-auto overflow-visible pr-1 font-display"
       >
         <text
           x="0"
