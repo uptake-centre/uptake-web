@@ -10,7 +10,7 @@ import { tone } from "@/lib/tones";
 
 export default function Hero({ t }: { t: Dict }) {
   return (
-    <section className="container-page grid grid-cols-1 items-center gap-12 pt-10 pb-16 md:pt-16 md:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20">
+    <section className="container-page grid grid-cols-1 items-center gap-12 pt-10 pb-8 md:pt-16 md:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20">
       <div className="relative min-w-0">
         <FruitShapes />
         {/* Cambridge badge. Logos sit on white in both themes, as Cambridge's artwork expects. */}
