@@ -2,7 +2,15 @@
 
 /*
   Uptake Learning Centre design tokens
-  - Neutrals: zinc family only. Accent: one cyan, taken from the logo, used everywhere.
+  - Neutrals: zinc family only.
+  - "Fruit Basket" palette (Faysal, 2026-12-02), built around the logo:
+    cyan #22B8D6 and teal #1A9DBA stay the brand and button colours; mango,
+    strawberry, lime and blueberry are playful accents (icons, badges, tints,
+    decorative shapes). Each colour comes as a set: base (shapes), soft (tinted
+    background), ink (text, WCAG AA on surface and on soft), solid + on (filled
+    badges, AA). Shades are adjusted per theme so text stays AA.
+  - Components pick a fruit with a .tone-* class and use the bg-tone / text-tone-ink
+    utilities, so one card or icon can carry its own colour.
   - Shape rule: buttons and chips are full pills, panels are 20px (rounded-panel),
     inputs are 12px (rounded-field). Nothing else.
   - Light and dark follow the system setting.
@@ -25,12 +33,27 @@
   --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
   --color-danger: var(--danger);
+  --color-teal: var(--teal);
+  --color-mango: var(--mango);
+  --color-strawberry: var(--strawberry);
+  --color-lime: var(--lime);
+  --color-blueberry: var(--blueberry);
   --color-whatsapp: var(--whatsapp);
 
   --radius-panel: 20px;
   --radius-field: 12px;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Whatever fruit the nearest .tone-* class picked. Inline, so the variables
+   resolve on the element that carries the class, not on :root. */
+@theme inline {
+  --color-tone: var(--tone);
+  --color-tone-soft: var(--tone-soft);
+  --color-tone-ink: var(--tone-ink);
+  --color-tone-solid: var(--tone-solid);
+  --color-on-tone: var(--on-tone);
 }
 
 :root {
@@ -42,11 +65,37 @@
   --ink-soft: #3f4447;
   --ink-mute: #63696d;
   --line: #e3e5e4;
-  --accent: #0e8eb3;
-  --accent-strong: #0b7396;
-  --accent-soft: #e3f6fb;
-  --accent-ink: #0a6a8a;
-  --on-accent: #fafafa;
+  /* Logo cyan with dark text on buttons (7.8:1); teal on hover (5.8:1). */
+  --accent: #22b8d6;
+  --accent-strong: #1a9dba;
+  --accent-soft: #e0f6fb;
+  --accent-ink: #0a6a85;
+  --on-accent: #04161c;
+  --teal: #1a9dba;
+
+  --mango: #ffa62b;
+  --mango-soft: #fff1dc;
+  --mango-ink: #975000;
+  --mango-solid: #ffa62b;
+  --on-mango: #17191a;
+
+  --strawberry: #f25f7a;
+  --strawberry-soft: #fde7eb;
+  --strawberry-ink: #b8243f;
+  --strawberry-solid: #f25f7a;
+  --on-strawberry: #17191a;
+
+  --lime: #a3d94b;
+  --lime-soft: #eef8dc;
+  --lime-ink: #477510;
+  --lime-solid: #a3d94b;
+  --on-lime: #17191a;
+
+  --blueberry: #5b6cf0;
+  --blueberry-soft: #e9ebfe;
+  --blueberry-ink: #3d4bd1;
+  --blueberry-solid: #4a5ae8;
+  --on-blueberry: #ffffff;
   /* WhatsApp brand green, same in light and dark. */
   --whatsapp: #25d366;
   --danger: #b42318;
@@ -62,11 +111,22 @@
     --ink-soft: #c7cdca;
     --ink-mute: #98a19d;
     --line: #2a302e;
-    --accent: #1bb5da;
+    --accent: #22b8d6;
     --accent-strong: #4cc8e6;
     --accent-soft: #0f2e38;
     --accent-ink: #7fd6ec;
     --on-accent: #04161c;
+    --teal: #1a9dba;
+
+    --mango-soft: #3a2a10;
+    --mango-ink: #ffc46b;
+    --strawberry-soft: #3d1a22;
+    --strawberry-ink: #ff8fa3;
+    --lime-soft: #243019;
+    --lime-ink: #c2e886;
+    --blueberry: #7584f5;
+    --blueberry-soft: #1f2350;
+    --blueberry-ink: #a9b2ff;
     --danger: #f97066;
   }
 }
@@ -109,6 +169,43 @@ a {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* Tone pickers: set the local --tone-* variables to one fruit. */
+.tone-cyan {
+  --tone: var(--accent);
+  --tone-soft: var(--accent-soft);
+  --tone-ink: var(--accent-ink);
+  --tone-solid: var(--accent);
+  --on-tone: var(--on-accent);
+}
+.tone-mango {
+  --tone: var(--mango);
+  --tone-soft: var(--mango-soft);
+  --tone-ink: var(--mango-ink);
+  --tone-solid: var(--mango-solid);
+  --on-tone: var(--on-mango);
+}
+.tone-strawberry {
+  --tone: var(--strawberry);
+  --tone-soft: var(--strawberry-soft);
+  --tone-ink: var(--strawberry-ink);
+  --tone-solid: var(--strawberry-solid);
+  --on-tone: var(--on-strawberry);
+}
+.tone-lime {
+  --tone: var(--lime);
+  --tone-soft: var(--lime-soft);
+  --tone-ink: var(--lime-ink);
+  --tone-solid: var(--lime-solid);
+  --on-tone: var(--on-lime);
+}
+.tone-blueberry {
+  --tone: var(--blueberry);
+  --tone-soft: var(--blueberry-soft);
+  --tone-ink: var(--blueberry-ink);
+  --tone-solid: var(--blueberry-solid);
+  --on-tone: var(--on-blueberry);
 }
 
 @layer components {

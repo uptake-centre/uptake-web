@@ -9,7 +9,7 @@ export default function Fees({ t }: { t: Dict }) {
     <section id="fees" className="section container-page">
       <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-stretch">
         <Reveal className="flex flex-col justify-center">
-          <p className="inline-flex items-center gap-2 self-start rounded-full bg-accent-soft px-3.5 py-1.5 text-sm font-semibold text-accent-ink">
+          <p className="inline-flex items-center gap-2 self-start tone-strawberry rounded-full bg-tone-solid px-3.5 py-1.5 text-sm font-bold text-on-tone">
             <GiftIcon weight="fill" className="size-4" />
             {t.fees.badge}
           </p>
@@ -18,7 +18,7 @@ export default function Fees({ t }: { t: Dict }) {
           <p className="mt-8 text-ink-soft">{t.fees.tagline}</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="rounded-panel border border-line bg-surface p-7 md:p-10">
+        <Reveal delay={0.1} className="rounded-panel border-4 border-accent bg-surface p-7 md:p-10">
           <p className="text-sm font-medium text-ink-mute">{t.fees.priceLabel}</p>
           <p className="mt-3 flex items-baseline gap-1">
             <span className="font-display text-5xl font-semibold tracking-tight text-ink tabular-nums md:text-6xl">
@@ -28,9 +28,9 @@ export default function Fees({ t }: { t: Dict }) {
           </p>
           <p className="mt-1 text-sm text-ink-mute">{t.fees.scope}</p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-field bg-accent-soft px-4 py-3">
-            <span className="font-semibold text-ink">{t.fees.upfront}</span>
-            <span className="text-sm font-semibold text-accent-ink">{t.fees.upfrontNote}</span>
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 tone-mango rounded-field bg-tone-solid px-4 py-3 text-on-tone">
+            <span className="font-bold">{t.fees.upfront}</span>
+            <span className="text-sm font-semibold">{t.fees.upfrontNote}</span>
           </div>
 
           <ul className="mt-6 grid gap-2.5">

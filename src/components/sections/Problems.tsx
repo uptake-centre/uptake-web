@@ -1,6 +1,7 @@
 import { CheckCircleIcon } from "@phosphor-icons/react/ssr";
 import Reveal from "@/components/ui/Reveal";
 import type { Dict } from "@/content";
+import { tone } from "@/lib/tones";
 
 // The six skills a child builds, then the promise behind them.
 export default function Problems({ t }: { t: Dict }) {
@@ -12,8 +13,10 @@ export default function Problems({ t }: { t: Dict }) {
         </Reveal>
         <ol className="mt-10 grid gap-8">
           {t.problems.items.map((item, i) => (
-            <Reveal as="li" key={item.title} delay={i * 0.08} className="grid grid-cols-[auto_1fr] gap-5">
-              <span className="font-display text-3xl font-semibold leading-none text-accent/45">{i + 1}</span>
+            <Reveal as="li" key={item.title} delay={i * 0.08} className={`grid grid-cols-[auto_1fr] gap-5 ${tone(i)}`}>
+              <span className="grid size-11 place-items-center rounded-full bg-tone-solid font-display text-xl font-extrabold text-on-tone">
+                {i + 1}
+              </span>
               <div>
                 <p lang="en" className="font-display text-lg font-semibold leading-snug text-ink">
                   {item.title}
@@ -25,15 +28,15 @@ export default function Problems({ t }: { t: Dict }) {
         </ol>
       </div>
 
-      <Reveal delay={0.15} className="self-end rounded-panel bg-accent-soft p-7 md:p-10">
-        <p className="font-display text-2xl leading-snug font-semibold text-accent-ink md:text-[1.7rem]">
+      <Reveal delay={0.15} className="tone-blueberry self-end rounded-panel bg-tone-solid p-7 text-on-tone md:p-10">
+        <p className="font-display text-2xl leading-snug font-bold md:text-[1.7rem]">
           {t.problems.answerTitle}
         </p>
-        <p className="mt-4 text-ink-soft">{t.problems.answer}</p>
+        <p className="mt-4">{t.problems.answer}</p>
         <ul className="mt-7 grid gap-3">
           {t.problems.points.map((p) => (
-            <li key={p} className="flex gap-3 text-ink">
-              <CheckCircleIcon weight="fill" className="mt-1 size-5 shrink-0 text-accent" />
+            <li key={p} className="flex gap-3 font-medium">
+              <CheckCircleIcon weight="fill" className="mt-1 size-5 shrink-0 text-lime" />
               {p}
             </li>
           ))}

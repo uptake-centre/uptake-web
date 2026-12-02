@@ -14,6 +14,7 @@ import {
 import Reveal from "@/components/ui/Reveal";
 import type { Dict } from "@/content";
 import { REGISTER_URL } from "@/lib/site";
+import { tone } from "@/lib/tones";
 
 const ICONS = [
   ExamIcon,
@@ -40,16 +41,16 @@ export default function Method({ t }: { t: Dict }) {
           {t.method.items.map((item, i) => {
             const Icon = ICONS[i];
             return (
-              <Reveal as="li" key={item.title} delay={(i % 2) * 0.06} className="flex gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-ink">
-                  <Icon className="size-[22px]" />
+              <Reveal as="li" key={item.title} delay={(i % 2) * 0.06} className={`flex gap-4 ${tone(i)}`}>
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-tone-solid text-on-tone">
+                  <Icon weight="fill" className="size-[22px]" />
                 </span>
                 <div>
                   <h3 className="font-display text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-1 text-ink-soft">{item.text}</p>
                   {item.why ? (
-                    <p className="mt-2.5 border-l-2 border-accent/40 pl-3 text-[0.95rem] text-ink-mute">
-                      <span className="font-semibold text-accent-ink">{t.method.whyLabel}: </span>
+                    <p className="mt-2.5 border-l-4 border-tone pl-3 text-[0.95rem] text-ink-mute">
+                      <span className="font-semibold text-tone-ink">{t.method.whyLabel}: </span>
                       {item.why}
                     </p>
                   ) : null}
