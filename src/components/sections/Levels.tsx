@@ -12,9 +12,9 @@ import { REGISTER_URL, waLink } from "@/lib/site";
 import { COURSE_TONES } from "@/lib/tones";
 
 // The four courses as cards, each with a picture, the course name and the ages
-// highlighted. Placed right after the hero. Layout (Faysal, 2026-12-02): on
-// desktop the heading and level-test box sit above one row of 4 cards; on
-// mobile the cards come first as a 2-column grid. Course data (level names and
+// highlighted. Placed right after the hero. Layout (Faysal, 2026-12-02): the
+// cards matter most, so they always come first, one row of 4 on desktop and a
+// 2-column grid on mobile, with the heading and level-test box below them. Course data (level names and
 // details) is English only on both languages.
 // One picture per course: first letters, a sprout, a bike, a paper plane.
 // Each course also has its own Fruit Basket colour (src/lib/tones.ts).
@@ -40,7 +40,7 @@ export default function Levels({ t }: { t: Dict }) {
           </Reveal>
         </div>
 
-        <ol className="grid grid-cols-2 gap-3 max-lg:order-first sm:gap-4 md:grid-cols-4 lg:gap-5">
+        <ol className="order-first grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:gap-5">
           {LEVELS.map(({ name, ages, details }, i) => {
             const Icon = ICONS[i];
             return (
