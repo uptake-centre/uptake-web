@@ -78,7 +78,7 @@ export default function Footer({ t, lang }: { t: Dict; lang: Lang }) {
               target="_blank"
               rel="noopener"
               lang="en"
-              className="font-semibold text-accent-strong underline-offset-2 hover:text-accent-ink hover:underline dark:text-accent dark:hover:text-accent-strong"
+              className="font-extrabold text-accent-strong underline-offset-2 hover:text-accent-ink hover:underline dark:text-accent dark:hover:text-accent-strong"
             >
               ShokherSoft
             </a>
