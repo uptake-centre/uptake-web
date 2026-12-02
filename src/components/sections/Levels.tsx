@@ -19,7 +19,7 @@ const ICONS = [TextAaIcon, PlantIcon, BicycleIcon, PaperPlaneTiltIcon];
 
 export default function Levels({ t }: { t: Dict }) {
   return (
-    <section id="courses" className="section container-page scroll-mt-20">
+    <section id="courses" className="section container-page scroll-mt-20 max-md:pt-4 max-md:pb-12">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <Reveal>
           <h2 className="h2">{t.levels.title}</h2>

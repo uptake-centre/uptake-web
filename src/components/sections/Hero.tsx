@@ -8,7 +8,7 @@ import { REGISTER_URL, waLink } from "@/lib/site";
 
 export default function Hero({ t }: { t: Dict }) {
   return (
-    <section className="container-page grid grid-cols-1 items-center gap-12 pt-10 pb-16 md:pt-16 md:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20">
+    <section className="container-page grid grid-cols-1 items-center gap-12 pt-10 pb-8 md:pt-16 md:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20">
       <div className="min-w-0">
         {/* Cambridge badge. Logos sit on white in both themes, as Cambridge's artwork expects. */}
         <div className="mb-7 inline-flex items-center gap-4 rounded-panel border border-line bg-white px-5 py-3 shadow-[0_6px_20px_-12px_rgb(0_0_0/0.25)]">
