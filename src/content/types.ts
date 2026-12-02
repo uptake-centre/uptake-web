@@ -14,6 +14,7 @@ export type Dict = {
     menu: string;
     close: string;
     switchTo: string;
+    theme: string;
     call: string;
   };
   offerBar: { text: string; cta: string };

@@ -22,6 +22,7 @@ const bn: Dict = {
     menu: "মেনু",
     close: "বন্ধ করুন",
     switchTo: "English",
+    theme: "ডার্ক মোড চালু বা বন্ধ করুন",
     call: "কল করুন",
   },
   offerBar: {
