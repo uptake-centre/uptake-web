@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: utilities follow the header toggle, not the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /*
   Uptake Learning Centre design tokens
   - Neutrals: zinc family only.
@@ -13,7 +16,9 @@
     utilities, so one card or icon can carry its own colour.
   - Shape rule: buttons and chips are full pills, panels are 20px (rounded-panel),
     inputs are 12px (rounded-field). Nothing else.
-  - Light and dark follow the system setting.
+  - Light is the default for everyone (Faysal, 2026-12-02: parents prefer it).
+    Dark only applies when chosen with the header toggle, which sets
+    data-theme="dark" on <html> (saved in localStorage).
 */
 
 @theme {
@@ -39,6 +44,11 @@
   --color-lime: var(--lime);
   --color-blueberry: var(--blueberry);
   --color-whatsapp: var(--whatsapp);
+  --color-on-mango: var(--on-mango);
+  --color-mango-soft: var(--mango-soft);
+  --color-strawberry-soft: var(--strawberry-soft);
+  --color-lime-soft: var(--lime-soft);
+  --color-blueberry-soft: var(--blueberry-soft);
 
   --radius-panel: 20px;
   --radius-field: 12px;
@@ -101,34 +111,32 @@
   --danger: #b42318;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #0f1211;
-    --surface: #161a19;
-    --sunken: #1c2120;
-    --ink: #f1f3f2;
-    --ink-soft: #c7cdca;
-    --ink-mute: #98a19d;
-    --line: #2a302e;
-    --accent: #22b8d6;
-    --accent-strong: #4cc8e6;
-    --accent-soft: #0f2e38;
-    --accent-ink: #7fd6ec;
-    --on-accent: #04161c;
-    --teal: #1a9dba;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0f1211;
+  --surface: #161a19;
+  --sunken: #1c2120;
+  --ink: #f1f3f2;
+  --ink-soft: #c7cdca;
+  --ink-mute: #98a19d;
+  --line: #2a302e;
+  --accent: #22b8d6;
+  --accent-strong: #4cc8e6;
+  --accent-soft: #0f2e38;
+  --accent-ink: #7fd6ec;
+  --on-accent: #04161c;
+  --teal: #1a9dba;
 
-    --mango-soft: #3a2a10;
-    --mango-ink: #ffc46b;
-    --strawberry-soft: #3d1a22;
-    --strawberry-ink: #ff8fa3;
-    --lime-soft: #243019;
-    --lime-ink: #c2e886;
-    --blueberry: #7584f5;
-    --blueberry-soft: #1f2350;
-    --blueberry-ink: #a9b2ff;
-    --danger: #f97066;
-  }
+  --mango-soft: #3a2a10;
+  --mango-ink: #ffc46b;
+  --strawberry-soft: #3d1a22;
+  --strawberry-ink: #ff8fa3;
+  --lime-soft: #243019;
+  --lime-ink: #c2e886;
+  --blueberry: #7584f5;
+  --blueberry-soft: #1f2350;
+  --blueberry-ink: #a9b2ff;
+  --danger: #f97066;
 }
 
 html {

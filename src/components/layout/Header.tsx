@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ListIcon, PhoneIcon, WhatsappLogoIcon, XIcon } from "@phosphor-icons/react";
 import BrandMark from "@/components/ui/BrandMark";
+import ThemeToggle from "@/components/layout/ThemeToggle";
 import type { Dict, Lang } from "@/content";
 import { BRAND, REGISTER_URL, telLink, waLink } from "@/lib/site";
 
@@ -56,6 +57,7 @@ export default function Header({
           >
             {t.nav.switchTo}
           </Link>
+          <ThemeToggle label={t.nav.theme} className="hidden sm:grid" />
           <a
             href={telLink()}
             aria-label={t.nav.call}
@@ -109,10 +111,14 @@ export default function Header({
               <a href={REGISTER_URL} target="_blank" rel="noopener" onClick={() => setOpen(false)} className="btn btn-secondary">
                 {t.nav.register}
               </a>
-              <a href={telLink()} className="btn btn-quiet">
-                <PhoneIcon className="size-5" />
-                {t.nav.call}
-              </a>
+              <div className="flex gap-3">
+                <a href={telLink()} className="btn btn-quiet flex-1">
+                  <PhoneIcon className="size-5" />
+                  {t.nav.call}
+                </a>
+                {/* On phones the theme switch lives here, the header is full. */}
+                <ThemeToggle label={t.nav.theme} className="grid shrink-0 bg-sunken sm:hidden" />
+              </div>
             </div>
           </nav>
         </div>

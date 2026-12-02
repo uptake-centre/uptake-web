@@ -22,10 +22,8 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1211" },
-  ],
+  // Light by default; the browser bar matches the cyan hero.
+  themeColor: "#22b8d6",
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -66,7 +64,15 @@ export default async function RootLayout({
   if (!isLang(lang)) notFound();
 
   return (
-    <html lang={lang} className={noto.variable} data-scroll-behavior="smooth">
+    <html lang={lang} className={noto.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Light is the default. Apply a saved dark choice before first paint. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         <script
           type="application/ld+json"

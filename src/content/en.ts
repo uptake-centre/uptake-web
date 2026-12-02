@@ -21,6 +21,7 @@ const en: Dict = {
     menu: "Menu",
     close: "Close",
     switchTo: "বাংলা",
+    theme: "Turn dark mode on or off",
     call: "Call us",
   },
   offerBar: {
