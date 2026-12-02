@@ -27,7 +27,7 @@ export default function ParentResources({ t }: { t: Dict }) {
         <ol className="mt-4 divide-y divide-line">
           {t.articles.items.map((a, i) => (
             <li key={a} className="flex items-start gap-4 py-4 text-ink">
-              <span className={`grid size-8 shrink-0 place-items-center rounded-full bg-tone-soft font-display text-sm font-semibold text-tone-ink ${tone(i)}`}>
+              <span className={`grid size-8 shrink-0 place-items-center rounded-full bg-tone-solid font-display text-sm font-bold text-on-tone ${tone(i)}`}>
                 {i + 1}
               </span>
               <span className="pt-1 font-medium">{a}</span>

@@ -26,9 +26,9 @@ export default function Levels({ t }: { t: Dict }) {
         <Reveal>
           <h2 className="h2">{t.levels.title}</h2>
           <p className="lead mt-5">{COURSE.summary}</p>
-          <div className="mt-8 rounded-panel bg-accent-soft p-6">
-            <p className="font-medium text-ink">{t.levels.helpTitle}</p>
-            <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="btn btn-primary mt-5">
+          <div className="tone-mango mt-8 rounded-panel bg-tone-solid p-6 text-on-tone">
+            <p className="font-semibold">{t.levels.helpTitle}</p>
+            <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="btn mt-5 bg-[#17191a] text-white hover:bg-black">
               <WhatsappLogoIcon weight="fill" className="size-5" />
               {t.levels.helpCta}
             </a>
@@ -45,32 +45,32 @@ export default function Levels({ t }: { t: Dict }) {
                   target="_blank"
                   rel="noopener"
                   aria-label={`${LEVEL_WORD} ${i + 1} ${name}, ${ages}: ${t.levels.register}`}
-                  className="group flex w-full flex-col rounded-panel border-2 border-tone/40 bg-surface p-2.5 shadow-[0_0_28px_-12px_var(--tone)] transition-[border-color,box-shadow,transform] duration-300 ease-out-soft hover:-translate-y-0.5 hover:border-tone hover:shadow-[0_0_40px_-8px_var(--tone)] sm:p-3"
+                  className="group flex w-full flex-col rounded-panel bg-tone-solid p-2.5 text-on-tone shadow-[0_6px_0_color-mix(in_oklab,var(--tone-solid)_62%,black)] transition-transform duration-300 ease-out-soft hover:-translate-y-1 sm:p-3"
                 >
                   <span
-                    className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-field bg-tone-soft"
+                    className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-field bg-white/25"
                   >
-                    <span aria-hidden className="absolute -top-5 -left-5 size-16 rounded-full bg-tone/25 sm:size-20" />
+                    <span aria-hidden className="absolute -top-5 -left-5 size-16 rounded-full bg-white/30 sm:size-20" />
                     <span
                       aria-hidden
-                      className="absolute -right-1 -bottom-6 font-display text-[7rem] leading-none font-extrabold text-tone/30 sm:text-[9rem]"
+                      className="absolute -right-1 -bottom-6 font-display text-[7rem] leading-none font-extrabold text-on-tone/15 sm:text-[9rem]"
                     >
                       {i + 1}
                     </span>
-                    <span className="absolute top-2 left-2 rounded-full bg-surface/85 px-2.5 py-0.5 text-[11px] font-semibold text-tone-ink backdrop-blur sm:top-3 sm:left-3 sm:text-xs">
+                    <span className="absolute top-2 left-2 rounded-full bg-on-tone px-2.5 py-0.5 text-[11px] font-bold text-tone-solid sm:top-3 sm:left-3 sm:text-xs">
                       {LEVEL_WORD} {i + 1}
                     </span>
                     <Icon
-                      weight="duotone"
-                      className="relative size-14 text-tone-ink transition-transform duration-300 ease-out-soft group-hover:scale-110 sm:size-20"
+                      weight="fill"
+                      className="relative size-14 text-on-tone transition-transform duration-300 ease-out-soft group-hover:scale-110 sm:size-20"
                     />
                   </span>
                   <span className="flex flex-1 flex-col items-center px-1 pt-3 pb-2 text-center sm:pt-4">
-                    <span className="font-display text-xl font-bold text-ink sm:text-2xl">{name}</span>
-                    <span className="mt-2 rounded-full bg-tone-solid px-3 py-1 text-sm font-semibold text-on-tone">
+                    <span className="font-display text-xl font-extrabold sm:text-2xl">{name}</span>
+                    <span className="mt-2 rounded-full bg-on-tone px-3 py-1 text-sm font-bold text-tone-solid">
                       {ages}
                     </span>
-                    <span className="mt-3 text-xs leading-relaxed text-ink-mute">{details}</span>
+                    <span className="mt-3 text-xs leading-relaxed font-medium">{details}</span>
                   </span>
                 </a>
               </Reveal>

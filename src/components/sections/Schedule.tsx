@@ -22,14 +22,14 @@ export default function Schedule({ t }: { t: Dict }) {
           {SCHEDULE_SLOTS.map((slot, i) => {
             const Icon = ICONS[i];
             return (
-              <Reveal key={slot.name} delay={i * 0.08} className={`rounded-panel border-t-4 border-tone bg-surface p-6 ${tone(i)}`}>
-                <div className="flex items-center gap-2.5">
-                  <span className="grid size-10 place-items-center rounded-full bg-tone-soft text-tone-ink">
-                    <Icon weight="duotone" className="size-[22px]" />
+              <Reveal key={slot.name} delay={i * 0.08} className={`overflow-hidden rounded-panel bg-surface ${tone(i)}`}>
+                <div className="flex items-center gap-2.5 bg-tone-solid px-6 py-4 text-on-tone">
+                  <span className="grid size-10 place-items-center rounded-full bg-on-tone text-tone-solid">
+                    <Icon weight="fill" className="size-[22px]" />
                   </span>
-                  <h3 className="font-display text-lg font-semibold text-ink">{slot.name}</h3>
+                  <h3 className="font-display text-lg font-bold">{slot.name}</h3>
                 </div>
-                <dl className="mt-5 grid gap-3">
+                <dl className="grid gap-3 p-6">
                   {slot.times.map((row) => (
                     <div key={row.day} className="flex items-baseline justify-between gap-4">
                       <dt className="font-medium text-ink-soft">{row.day}</dt>

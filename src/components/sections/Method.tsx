@@ -42,14 +42,14 @@ export default function Method({ t }: { t: Dict }) {
             const Icon = ICONS[i];
             return (
               <Reveal as="li" key={item.title} delay={(i % 2) * 0.06} className={`flex gap-4 ${tone(i)}`}>
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-tone-soft text-tone-ink">
-                  <Icon weight="duotone" className="size-[22px]" />
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-tone-solid text-on-tone">
+                  <Icon weight="fill" className="size-[22px]" />
                 </span>
                 <div>
                   <h3 className="font-display text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-1 text-ink-soft">{item.text}</p>
                   {item.why ? (
-                    <p className="mt-2.5 border-l-2 border-tone/60 pl-3 text-[0.95rem] text-ink-mute">
+                    <p className="mt-2.5 border-l-4 border-tone pl-3 text-[0.95rem] text-ink-mute">
                       <span className="font-semibold text-tone-ink">{t.method.whyLabel}: </span>
                       {item.why}
                     </p>

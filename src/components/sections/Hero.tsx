@@ -33,7 +33,7 @@ export default function Hero({ t }: { t: Dict }) {
             className="h-12 w-auto sm:h-14"
           />
         </div>
-        <p className="relative flex w-fit rounded-full bg-accent-soft px-3.5 py-1 text-sm font-semibold text-accent-ink">
+        <p className="relative flex w-fit rounded-full bg-accent px-3.5 py-1 text-sm font-bold text-on-accent">
           {t.hero.eyebrow}
         </p>
         <BlurText
@@ -56,8 +56,11 @@ export default function Hero({ t }: { t: Dict }) {
       </div>
 
       {/* Hero asset: a drawn map of the campus location; the strip below opens the client's Google Maps pin. */}
-      <div>
-        <div className="overflow-hidden rounded-panel border border-line bg-surface">
+      <div className="relative">
+        {/* Chunky fruit blocks peeking out behind the map card. */}
+        <span aria-hidden className="absolute -top-4 -left-4 size-24 rounded-[28px] bg-mango sm:-top-6 sm:-left-6 sm:size-32" />
+        <span aria-hidden className="absolute -right-4 bottom-10 size-20 rounded-full bg-blueberry sm:-right-6 sm:size-28" />
+        <div className="relative overflow-hidden rounded-panel border-4 border-accent bg-surface">
           <CampusMap
             label={`${t.hero.map.title}, ${t.hero.map.address}`}
             className="block aspect-[4/3] w-full bg-sunken sm:aspect-[4/2.9]"
@@ -84,11 +87,11 @@ export default function Hero({ t }: { t: Dict }) {
             <ArrowUpRightIcon aria-hidden className="size-5 shrink-0 text-accent-ink sm:hidden" />
           </a>
         </div>
-        <ul className="mt-4 grid grid-cols-3 gap-2 text-center">
+        <ul className="relative mt-4 grid grid-cols-3 gap-2 text-center">
           {t.hero.chips.map((c, i) => (
             <li
               key={c}
-              className={`rounded-full bg-tone-soft px-2 py-2 text-[0.82rem] font-semibold text-tone-ink sm:text-sm ${tone(i)}`}
+              className={`rounded-full bg-tone-solid px-2 py-2 text-[0.82rem] font-bold text-on-tone sm:text-sm ${tone(i)}`}
             >
               {c}
             </li>
