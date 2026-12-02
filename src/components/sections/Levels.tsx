@@ -1,15 +1,23 @@
-import { ArrowRightIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
+import {
+  BicycleIcon,
+  PaperPlaneTiltIcon,
+  PlantIcon,
+  TextAaIcon,
+  WhatsappLogoIcon,
+} from "@phosphor-icons/react/ssr";
 import Reveal from "@/components/ui/Reveal";
 import type { Dict } from "@/content";
 import { COURSE, LEVEL_WORD, LEVELS } from "@/content/courses";
 import { REGISTER_URL, waLink } from "@/lib/site";
 
-// The courses as a growing ladder so parents see there is a clear path from
-// first words to fluency. Placed right after the hero (Faysal, 2026-12-02); on
+// The four courses as a 2-column grid of cards, each with a picture, the
+// course name and the ages highlighted (Faysal, 2026-12-02). Placed right after the hero (Faysal, 2026-12-02); on
 // mobile the ladder comes first, above the heading and level-test box. Course
 // data (level names and details) is English only on both languages.
+// One picture per course: first letters, a sprout, a bike, a paper plane.
+const ICONS = [TextAaIcon, PlantIcon, BicycleIcon, PaperPlaneTiltIcon];
+
 export default function Levels({ t }: { t: Dict }) {
-  const total = LEVELS.length;
   return (
     <section id="courses" className="section container-page scroll-mt-20">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
@@ -25,27 +33,45 @@ export default function Levels({ t }: { t: Dict }) {
           </div>
         </Reveal>
 
-        <ol className="order-first grid gap-3 lg:order-none">
-          {LEVELS.map(({ name, meta }, i) => {
-            const width = 46 + (54 * i) / (total - 1);
+        <ol className="order-first grid grid-cols-2 gap-3 sm:gap-4 lg:order-none">
+          {LEVELS.map(({ name, ages, details }, i) => {
+            const Icon = ICONS[i];
+            // The tile gets a little more cyan with each course: the ladder idea.
+            const tint = 14 + i * 8;
             return (
-              <Reveal as="li" key={name} delay={i * 0.06}>
+              <Reveal as="li" key={name} delay={i * 0.06} className="flex">
                 <a
                   href={REGISTER_URL}
                   target="_blank"
                   rel="noopener"
-                  aria-label={`${LEVEL_WORD} ${i + 1} ${name}: ${t.levels.register}`}
-                  className="group flex items-center justify-between gap-4 rounded-panel border border-line bg-surface px-5 py-4 transition-colors hover:border-accent"
-                  style={{ width: `${width}%`, minWidth: "min(100%, 260px)" }}
+                  aria-label={`${LEVEL_WORD} ${i + 1} ${name}, ${ages}: ${t.levels.register}`}
+                  className="group flex w-full flex-col rounded-panel border border-accent/30 bg-surface p-2.5 shadow-[0_0_28px_-12px_var(--accent)] transition-[border-color,box-shadow,transform] duration-300 ease-out-soft hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_0_40px_-8px_var(--accent)] sm:p-3"
                 >
-                  <span>
-                    <span className="block text-xs font-semibold text-accent-ink">
+                  <span
+                    className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-field"
+                    style={{ background: `color-mix(in oklab, var(--accent) ${tint}%, var(--surface))` }}
+                  >
+                    <span
+                      aria-hidden
+                      className="absolute -right-1 -bottom-6 font-display text-[7rem] leading-none font-extrabold text-accent/15 sm:text-[9rem]"
+                    >
+                      {i + 1}
+                    </span>
+                    <span className="absolute top-2 left-2 rounded-full bg-surface/85 px-2.5 py-0.5 text-[11px] font-semibold text-accent-ink backdrop-blur sm:top-3 sm:left-3 sm:text-xs">
                       {LEVEL_WORD} {i + 1}
                     </span>
-                    <span className="block font-display text-lg font-semibold text-ink">{name}</span>
-                    <span className="block text-xs text-ink-mute">{meta}</span>
+                    <Icon
+                      weight="duotone"
+                      className="relative size-14 text-accent-ink transition-transform duration-300 ease-out-soft group-hover:scale-110 sm:size-20"
+                    />
                   </span>
-                  <ArrowRightIcon className="size-5 shrink-0 text-ink-mute transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
+                  <span className="flex flex-1 flex-col items-center px-1 pt-3 pb-2 text-center sm:pt-4">
+                    <span className="font-display text-xl font-bold text-ink sm:text-2xl">{name}</span>
+                    <span className="mt-2 rounded-full bg-accent px-3 py-1 text-sm font-semibold text-on-accent">
+                      {ages}
+                    </span>
+                    <span className="mt-3 text-xs leading-relaxed text-ink-mute">{details}</span>
+                  </span>
                 </a>
               </Reveal>
             );
