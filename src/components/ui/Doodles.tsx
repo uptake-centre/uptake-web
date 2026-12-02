@@ -1,7 +1,7 @@
 // Hand-drawn style doodles for solid colour bands (hero, footer): letters,
 // stars, a paper plane, a pencil, squiggles and loops in thin strokes.
 // Purely decorative. Colour comes from currentColor, so the parent sets it
-// (white on the cyan hero). Fewer doodles on phones so text stays clear.
+// (white on the cyan hero). Fewer doodles on phones, and none at the left edge, so nothing sits behind the text.
 type D = { x: string; y: string; r: number; s: number; hideSm?: boolean; el: React.ReactNode };
 
 const STAR = <path d="M12 2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.1 6 20.4l1.3-6.7-5-4.7 6.8-.8z" />;
@@ -24,10 +24,10 @@ const QA = (
 );
 
 const HERO: D[] = [
-  { x: "3%", y: "8%", r: -12, s: 44, el: ABC },
+  { x: "3%", y: "8%", r: -12, s: 44, el: ABC, hideSm: true },
   { x: "46%", y: "4%", r: 10, s: 30, el: STAR, hideSm: true },
   { x: "88%", y: "6%", r: 0, s: 52, el: CLOUD },
-  { x: "2%", y: "58%", r: 8, s: 40, el: PLANE },
+  { x: "2%", y: "58%", r: 8, s: 40, el: PLANE, hideSm: true },
   { x: "40%", y: "88%", r: -6, s: 56, el: LOOP, hideSm: true },
   { x: "93%", y: "48%", r: 14, s: 34, el: PENCIL },
   { x: "56%", y: "46%", r: 0, s: 26, el: SPARK, hideSm: true },

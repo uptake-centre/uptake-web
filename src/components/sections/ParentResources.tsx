@@ -62,7 +62,7 @@ export default function ParentResources({ t }: { t: Dict }) {
           <h3 className="font-display text-2xl leading-snug font-bold">{t.freebie.title}</h3>
           <p className="mt-2">{t.freebie.body}</p>
         </div>
-        <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn shrink-0 bg-[#17191a] text-white hover:bg-black">
+        <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn shrink-0 bg-on-accent text-white hover:bg-[#071a33]">
           {t.freebie.cta}
         </a>
       </Reveal>

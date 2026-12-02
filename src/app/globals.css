@@ -75,31 +75,33 @@
   --ink-soft: #3f4447;
   --ink-mute: #63696d;
   --line: #e3e5e4;
-  /* Logo cyan with dark text on buttons (7.8:1); teal on hover (5.8:1). */
+  /* Logo cyan. Text on cyan and on the fruit colours is deep navy #0b2545,
+     softer than black (Faysal, 2026-12-02): 6.5:1 on cyan, 7.9 mango,
+     9.2 lime, 4.9 strawberry. Teal on hover (5.8:1). */
   --accent: #22b8d6;
   --accent-strong: #1a9dba;
   --accent-soft: #e0f6fb;
   --accent-ink: #0a6a85;
-  --on-accent: #04161c;
+  --on-accent: #0b2545;
   --teal: #1a9dba;
 
   --mango: #ffa62b;
   --mango-soft: #fff1dc;
   --mango-ink: #975000;
   --mango-solid: #ffa62b;
-  --on-mango: #17191a;
+  --on-mango: #0b2545;
 
   --strawberry: #f25f7a;
   --strawberry-soft: #fde7eb;
   --strawberry-ink: #b8243f;
   --strawberry-solid: #f25f7a;
-  --on-strawberry: #17191a;
+  --on-strawberry: #0b2545;
 
   --lime: #a3d94b;
   --lime-soft: #eef8dc;
   --lime-ink: #477510;
   --lime-solid: #a3d94b;
-  --on-lime: #17191a;
+  --on-lime: #0b2545;
 
   --blueberry: #5b6cf0;
   --blueberry-soft: #e9ebfe;
@@ -124,7 +126,7 @@
   --accent-strong: #4cc8e6;
   --accent-soft: #0f2e38;
   --accent-ink: #7fd6ec;
-  --on-accent: #04161c;
+  --on-accent: #0b2545;
   --teal: #1a9dba;
 
   --mango-soft: #3a2a10;
