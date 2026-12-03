@@ -38,6 +38,14 @@ export default function Hero({ t }: { t: Dict }) {
             ))}
           </h1>
 
+          {/* Programme name and age range under the headline (client, 2026-12-03). */}
+          <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-8">
+            <span className="rounded-full bg-[#0b2545] px-4 py-1.5 font-display text-[1.15rem] font-extrabold text-white sm:px-5 sm:text-[1.45rem] dark:bg-white dark:text-[#0b2545]">
+              {t.hero.tagline}
+            </span>
+            <span className="font-display text-[1.1rem] font-bold text-ink-soft sm:text-[1.35rem]">{t.hero.taglineSub}</span>
+          </p>
+
           {/* The three key points: three equal tiles in one row at every width,
               solid fruit colours with navy text, icon in a white circle and the bold
               title only (Faysal, 2026-12-03). */}
@@ -81,7 +89,7 @@ const BACK = "M150 70 H432 Q476 70 476 114 V532 Q476 576 432 576 H150 Q106 576 1
 
 function HeroPhoto() {
   return (
-    <div className="relative order-first mx-auto w-full max-w-[300px] sm:max-w-[400px] lg:order-none lg:mr-0 lg:max-w-[470px]">
+    <div className="relative order-first mx-auto mb-6 w-full max-w-[300px] lg:mb-0 sm:max-w-[400px] lg:order-none lg:mr-0 lg:max-w-[470px]">
       {/* Mango dot grid, bottom right, behind everything. */}
       <svg aria-hidden viewBox="0 0 120 120" className="absolute -right-3 -bottom-4 w-[28%] text-mango sm:-right-6 sm:-bottom-6">
         {Array.from({ length: 25 }, (_, i) => (
@@ -104,24 +112,25 @@ function HeroPhoto() {
         </g>
       </svg>
 
-      {/* Cambridge badge floats on the card's lower left corner. */}
-      <div className="absolute -bottom-3 -left-2 flex items-center gap-3 rounded-panel bg-white px-3.5 py-2.5 shadow-[0_8px_24px_rgb(11_37_69/0.18)] sm:-left-6 sm:gap-4 sm:px-5 sm:py-3">
+      {/* Cambridge badge: large and prominent on the card's lower left corner
+          (client asked for it to stand out, 2026-12-03). */}
+      <div className="absolute -bottom-6 -left-3 flex items-center gap-4 rounded-panel bg-white px-5 py-3.5 shadow-[0_10px_30px_rgb(11_37_69/0.22)] ring-4 ring-[#22b8d6]/25 sm:-bottom-8 sm:-left-8 sm:gap-6 sm:px-7 sm:py-5">
         <Image
           src="/images/cambridge-english-qualifications.webp"
           alt="We prepare for Cambridge English Qualifications"
           width={1078}
           height={450}
           priority
-          className="h-8 w-auto sm:h-11"
+          className="h-12 w-auto sm:h-[4.5rem]"
         />
-        <span aria-hidden className="h-8 w-px bg-[#e5e5e5] sm:h-11" />
+        <span aria-hidden className="h-12 w-px bg-[#e5e5e5] sm:h-[4.5rem]" />
         <Image
           src="/images/cambridge-assessment-english.png"
           alt="Cambridge Assessment English"
           width={1009}
           height={1385}
           priority
-          className="h-10 w-auto sm:h-13"
+          className="h-16 w-auto sm:h-24"
         />
       </div>
     </div>

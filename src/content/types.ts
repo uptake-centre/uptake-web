@@ -22,6 +22,8 @@ export type Dict = {
     eyebrow: string;
     ages: string;
     titleLines: [string, string, string];
+    tagline: string;
+    taglineSub: string;
     title: string;
     subtitle: string;
     primary: string;
