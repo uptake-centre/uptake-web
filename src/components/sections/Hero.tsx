@@ -22,47 +22,51 @@ export default function Hero({ t }: { t: Dict }) {
     <section className="relative overflow-hidden">
       <div className="container-page relative grid max-w-[1360px] grid-cols-1 items-center gap-10 pt-8 pb-10 md:pt-14 md:pb-16 lg:grid-cols-[1.3fr_1fr] lg:gap-12 lg:pt-16 lg:pb-20">
         <div className="relative min-w-0">
-          {/* Headline in three coloured lines (Faysal, 2026-12-03, idea from a
-              kids' centre hero): navy, teal, strawberry. All pass AA for large text. */}
-          <h1 aria-label={t.hero.title} className="font-display text-[2.15rem] leading-[1.22] font-extrabold tracking-[-0.015em] min-[400px]:text-[2.5rem] sm:text-[3.4rem] lg:text-[4rem] lg:leading-[1.16] xl:text-[4.4rem]">
-            {t.hero.titleLines.map((line, i) => (
-              <BlurText
-                key={line}
-                as="span"
-                trigger="mount"
-                text={line}
-                delay={i * 0.18}
-                stagger={0.06}
-                className={`block w-fit origin-left ${LINE_STYLES[i]}`}
-              />
-            ))}
-          </h1>
+          {/* Headline and info card share a fit-width box, so the card centres
+              under the headline (Faysal, 2026-12-03). */}
+          <div className="w-fit max-w-full">
+            {/* Headline in three coloured lines (Faysal, 2026-12-03, idea from a
+                kids' centre hero): navy, teal, strawberry. All pass AA for large text. */}
+            <h1 aria-label={t.hero.title} className="font-display text-[2.15rem] leading-[1.22] font-extrabold tracking-[-0.015em] min-[400px]:text-[2.5rem] sm:text-[3.4rem] lg:text-[4rem] lg:leading-[1.16] xl:text-[4.4rem]">
+              {t.hero.titleLines.map((line, i) => (
+                <BlurText
+                  key={line}
+                  as="span"
+                  trigger="mount"
+                  text={line}
+                  delay={i * 0.18}
+                  stagger={0.06}
+                  className={`block w-fit origin-left ${LINE_STYLES[i]}`}
+                />
+              ))}
+            </h1>
 
-          {/* Programme name and age range under the headline (client, 2026-12-03):
-              one white card, a cap icon, the programme name and the ages after a divider. */}
-          <div className="mx-auto mt-6 flex w-fit max-w-full items-center gap-3.5 rounded-panel border border-line bg-surface py-2.5 pr-5 pl-2.5 shadow-[0_6px_20px_rgb(11_37_69/0.08)] sm:mt-8 sm:gap-4 sm:py-3 sm:pr-6 sm:pl-3 lg:mx-0">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-[#0b2545] sm:size-12">
-              <GraduationCapIcon weight="fill" className="size-6 sm:size-7" />
-            </span>
-            <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-4">
-              <span className="text-[1.05rem] leading-snug font-bold text-ink sm:text-[1.2rem]">{t.hero.tagline}</span>
-              <span aria-hidden className="hidden h-6 w-px bg-line sm:block" />
-              <span className="text-[0.95rem] leading-snug font-medium text-ink-soft sm:text-[1.05rem]">{t.hero.taglineSub}</span>
-            </span>
+            {/* Programme name and age range under the headline (client, 2026-12-03):
+                one white card, a cap icon, the programme name and the ages after a divider. */}
+            <div className="mx-auto mt-6 flex w-fit max-w-full items-center gap-3.5 rounded-panel border border-line bg-surface py-2.5 pr-5 pl-2.5 shadow-[0_6px_20px_rgb(11_37_69/0.08)] sm:mt-8 sm:gap-4 sm:py-3 sm:pr-6 sm:pl-3">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-[#0b2545] sm:size-12">
+                <GraduationCapIcon weight="fill" className="size-6 sm:size-7" />
+              </span>
+              <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-4">
+                <span className="text-[1.05rem] leading-snug font-bold text-ink sm:text-[1.2rem]">{t.hero.tagline}</span>
+                <span aria-hidden className="hidden h-6 w-px bg-line sm:block" />
+                <span className="text-[0.95rem] leading-snug font-medium text-ink-soft sm:text-[1.05rem]">{t.hero.taglineSub}</span>
+              </span>
+            </div>
           </div>
 
           {/* The three key points: three equal tiles in one row at every width,
-              solid fruit colours with navy text, icon in a white circle and the bold
-              title only (Faysal, 2026-12-03). */}
+              white tiles with a fruit-colour border and icon circle, dark text for
+              contrast, no drop shadow (Faysal, 2026-12-03). */}
           <ul className="relative mt-8 grid max-w-[720px] grid-cols-3 gap-2.5 sm:mt-10 sm:gap-4">
             {t.hero.points.map((p, i) => {
               const Icon = POINT_ICONS[i];
               return (
                 <li
                   key={p.title}
-                  className={`flex flex-col items-center gap-2.5 rounded-panel bg-tone-solid px-2 py-4 text-center text-on-tone shadow-[0_5px_0_rgb(11_37_69/0.25)] sm:items-start sm:gap-3 sm:px-5 sm:py-5 sm:text-left ${tone(i)}`}
+                  className={`flex flex-col items-center gap-2.5 rounded-panel border-2 border-tone bg-surface px-2 py-4 text-center text-ink sm:items-start sm:gap-3 sm:px-5 sm:py-5 sm:text-left ${tone(i)}`}
                 >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-[#0b2545] sm:size-12">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-tone-solid text-on-tone sm:size-12">
                     <Icon weight="fill" className="size-6 sm:size-7" />
                   </span>
                   <span className="font-display text-[0.92rem] leading-snug font-extrabold min-[400px]:text-[0.98rem] sm:text-[1.12rem]">
