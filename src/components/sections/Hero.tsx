@@ -10,7 +10,7 @@ const POINT_ICONS = [CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon];
 const LINE_STYLES = [
   "text-[#0b2545] dark:text-ink",
   "ml-[0.7em] -rotate-[1.5deg] text-[#1a9dba] dark:text-[#4cc8e6]",
-  "ml-[1.6em] rotate-[1deg] text-[#e2486a] dark:text-[#ff8fa3]",
+  "ml-[1.1em] rotate-[1deg] sm:ml-[1.6em] text-[#e2486a] dark:text-[#ff8fa3]",
 ];
 
 // Hero (Faysal, 2026-12-03, from a kids' school reference): copy on the left
@@ -26,8 +26,10 @@ export default function Hero({ t }: { t: Dict }) {
               under the headline (Faysal, 2026-12-03). */}
           <div className="w-fit max-w-full">
             {/* Headline in three coloured lines (Faysal, 2026-12-03, idea from a
-                kids' centre hero): navy, teal, strawberry. All pass AA for large text. */}
-            <h1 aria-label={t.hero.title} className="font-display text-[2.15rem] leading-[1.22] font-extrabold tracking-[-0.015em] min-[400px]:text-[2.5rem] sm:text-[3.4rem] lg:text-[4rem] lg:leading-[1.16] xl:text-[4.4rem]">
+                kids' centre hero): navy, teal, strawberry. All pass AA for large text.
+                On phones the size scales with the screen width so the longest line
+                (about 9.7em) never wraps, down to 320px (Faysal, 2026-12-03). */}
+            <h1 aria-label={t.hero.title} className="font-display text-[clamp(1.5rem,calc(9.4vw-0.25rem),2.5rem)] leading-[1.22] font-extrabold tracking-[-0.015em] sm:text-[3.4rem] lg:text-[4rem] lg:leading-[1.16] xl:text-[4.4rem]">
               {t.hero.titleLines.map((line, i) => (
                 <BlurText
                   key={line}
