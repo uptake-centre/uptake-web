@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon } from "@phosphor-icons/react/ssr";
+import { CertificateIcon, ChatsCircleIcon, GraduationCapIcon, PuzzlePieceIcon } from "@phosphor-icons/react/ssr";
 import { BlurText } from "@/components/motion/blur-text";
 import type { Dict } from "@/content";
 import { tone } from "@/lib/tones";
@@ -39,15 +39,16 @@ export default function Hero({ t }: { t: Dict }) {
           </h1>
 
           {/* Programme name and age range under the headline (client, 2026-12-03):
-              a quiet typographic block with a strawberry accent bar. */}
-          <div className="mt-6 flex items-stretch gap-4 sm:mt-8">
-            <span aria-hidden className="w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#1a9dba] to-[#e2486a]" />
-            <p className="flex flex-col">
-              <span className="font-display text-[1.35rem] leading-tight font-bold tracking-[0.01em] text-[#0b2545] sm:text-[1.7rem] dark:text-ink">
-                {t.hero.tagline}
-              </span>
-              <span className="mt-1 text-[1.05rem] font-medium text-ink-soft sm:text-[1.2rem]">{t.hero.taglineSub}</span>
-            </p>
+              one white card, a cap icon, the programme name and the ages after a divider. */}
+          <div className="mt-6 inline-flex max-w-full items-center gap-3.5 rounded-panel border border-line bg-surface py-2.5 pr-5 pl-2.5 shadow-[0_6px_20px_rgb(11_37_69/0.08)] sm:mt-8 sm:gap-4 sm:py-3 sm:pr-6 sm:pl-3">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-[#0b2545] sm:size-12">
+              <GraduationCapIcon weight="fill" className="size-6 sm:size-7" />
+            </span>
+            <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-4">
+              <span className="text-[1.05rem] leading-snug font-bold text-ink sm:text-[1.2rem]">{t.hero.tagline}</span>
+              <span aria-hidden className="hidden h-6 w-px bg-line sm:block" />
+              <span className="text-[0.95rem] leading-snug font-medium text-ink-soft sm:text-[1.05rem]">{t.hero.taglineSub}</span>
+            </span>
           </div>
 
           {/* The three key points: three equal tiles in one row at every width,
