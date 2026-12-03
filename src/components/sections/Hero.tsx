@@ -42,15 +42,16 @@ export default function Hero({ t }: { t: Dict }) {
             </h1>
 
             {/* Programme name and age range under the headline (client, 2026-12-03):
-                one white card, a cap icon, the programme name and the ages after a divider. */}
-            <div className="mx-auto mt-6 flex w-fit max-w-full items-center gap-3.5 rounded-panel border border-line bg-surface py-2.5 pr-5 pl-2.5 shadow-[0_6px_20px_rgb(11_37_69/0.08)] sm:mt-8 sm:gap-4 sm:py-3 sm:pr-6 sm:pl-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-[#0b2545] sm:size-12">
-                <GraduationCapIcon weight="fill" className="size-6 sm:size-7" />
+                one slim white card (one line from sm up, two tight lines on phones), a cap icon, the programme name and the
+              ages after a divider (kept low, Faysal 2026-12-03). */}
+            <div className="mx-auto mt-4 flex w-fit max-w-full items-center gap-2.5 rounded-2xl border border-line bg-surface py-1.5 pr-4 pl-1.5 sm:rounded-full shadow-[0_4px_14px_rgb(11_37_69/0.07)] sm:mt-5 sm:gap-3 sm:pr-5">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-[#0b2545] sm:size-9">
+                <GraduationCapIcon weight="fill" className="size-[1.1rem] sm:size-5" />
               </span>
-              <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-4">
-                <span className="text-[1.05rem] leading-snug font-bold text-ink sm:text-[1.2rem]">{t.hero.tagline}</span>
-                <span aria-hidden className="hidden h-6 w-px bg-line sm:block" />
-                <span className="text-[0.95rem] leading-snug font-medium text-ink-soft sm:text-[1.05rem]">{t.hero.taglineSub}</span>
+              <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-3">
+                <span className="text-[0.92rem] leading-tight font-bold whitespace-nowrap text-ink sm:text-[1.05rem]">{t.hero.tagline}</span>
+                <span aria-hidden className="hidden h-5 w-px shrink-0 bg-line sm:block" />
+                <span className="text-[0.8rem] leading-tight font-medium whitespace-nowrap text-ink-soft sm:text-[0.98rem]">{t.hero.taglineSub}</span>
               </span>
             </div>
           </div>
