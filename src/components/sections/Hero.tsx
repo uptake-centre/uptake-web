@@ -26,8 +26,7 @@ export default function Hero({ t }: { t: Dict }) {
             stagger={0.06}
             className="relative mt-5 font-display text-[1.85rem] leading-[1.25] min-[400px]:text-[2.25rem] min-[400px]:leading-[1.2] font-bold tracking-[-0.015em] text-ink text-balance sm:text-5xl lg:text-[3.3rem] lg:leading-[1.14]"
           />
-          <p className="lead relative mt-5 sm:mt-6">{t.hero.subtitle}</p>
-          <div className="relative mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="relative mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
             <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="btn btn-primary shadow-[0_4px_0_var(--accent-strong)]">
               <WhatsappLogoIcon weight="fill" className="size-5" />
               {t.hero.primary}
@@ -37,20 +36,22 @@ export default function Hero({ t }: { t: Dict }) {
             </a>
           </div>
 
-          {/* The three key points as a chip row, like the reference's topic chips. */}
-          <ul className="relative mt-8 flex flex-wrap gap-2.5 sm:mt-10">
+          {/* The three key points: three equal tiles in one row at every width,
+              icon on top and the bold title only (Faysal, 2026-12-03). */}
+          <ul className="relative mt-8 grid grid-cols-3 gap-2.5 sm:mt-10 sm:gap-4">
             {t.hero.points.map((p, i) => {
               const Icon = POINT_ICONS[i];
               return (
                 <li
                   key={p.title}
-                  title={p.text}
-                  className={`flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pr-4 pl-1.5 text-[0.92rem] leading-snug font-semibold text-ink-soft ${tone(i)}`}
+                  className={`flex flex-col items-center gap-2.5 rounded-panel bg-tone-soft px-2 py-4 text-center sm:items-start sm:gap-3 sm:px-4 sm:py-5 sm:text-left ${tone(i)}`}
                 >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-tone-solid text-on-tone">
-                    <Icon weight="fill" className="size-4.5" />
+                  <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-tone-solid text-on-tone shadow-[0_3px_0_rgb(11_37_69/0.15)] sm:size-12">
+                    <Icon weight="fill" className="size-5 sm:size-6" />
                   </span>
-                  {p.title}
+                  <span className="font-display text-[0.8rem] leading-snug font-bold text-ink min-[400px]:text-[0.86rem] sm:text-[0.98rem]">
+                    {p.title}
+                  </span>
                 </li>
               );
             })}
@@ -71,7 +72,7 @@ const BACK = "M150 70 H432 Q476 70 476 114 V532 Q476 576 432 576 H150 Q106 576 1
 
 function HeroPhoto() {
   return (
-    <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[420px] lg:mr-0 lg:max-w-[470px]">
+    <div className="relative order-first mx-auto w-full max-w-[300px] sm:max-w-[400px] lg:order-none lg:mr-0 lg:max-w-[470px]">
       {/* Mango dot grid, bottom right, behind everything. */}
       <svg aria-hidden viewBox="0 0 120 120" className="absolute -right-3 -bottom-4 w-[28%] text-mango sm:-right-6 sm:-bottom-6">
         {Array.from({ length: 25 }, (_, i) => (
