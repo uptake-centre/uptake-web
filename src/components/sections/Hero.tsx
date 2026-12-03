@@ -119,6 +119,12 @@ function HeroPhoto() {
       {/* Cambridge badge: large and prominent on the card's lower left corner
           (client asked for it to stand out, 2026-12-03). */}
       <div className="absolute -bottom-6 -left-3 flex items-center gap-4 rounded-panel bg-white px-5 py-3.5 shadow-[0_10px_30px_rgb(11_37_69/0.22)] ring-4 ring-[#22b8d6]/25 sm:-bottom-8 sm:-left-8 sm:gap-6 sm:px-7 sm:py-5">
+        {/* Cyan triangle on the badge's left edge, pointing out like a tag, to pull
+            the eye to Cambridge (Faysal, 2026-12-03). */}
+        <span
+          aria-hidden
+          className="absolute top-1/2 right-full -mr-1 h-0 w-0 -translate-y-1/2 border-y-[14px] border-r-[18px] border-y-transparent border-r-accent sm:border-y-[20px] sm:border-r-[26px]"
+        />
         <Image
           src="/images/cambridge-english-qualifications.webp"
           alt="We prepare for Cambridge English Qualifications"
