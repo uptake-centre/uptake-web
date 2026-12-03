@@ -38,13 +38,17 @@ export default function Hero({ t }: { t: Dict }) {
             ))}
           </h1>
 
-          {/* Programme name and age range under the headline (client, 2026-12-03). */}
-          <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-8">
-            <span className="rounded-full bg-[#0b2545] px-4 py-1.5 font-display text-[1.15rem] font-extrabold text-white sm:px-5 sm:text-[1.45rem] dark:bg-white dark:text-[#0b2545]">
-              {t.hero.tagline}
-            </span>
-            <span className="font-display text-[1.1rem] font-bold text-ink-soft sm:text-[1.35rem]">{t.hero.taglineSub}</span>
-          </p>
+          {/* Programme name and age range under the headline (client, 2026-12-03):
+              a quiet typographic block with a strawberry accent bar. */}
+          <div className="mt-6 flex items-stretch gap-4 sm:mt-8">
+            <span aria-hidden className="w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#1a9dba] to-[#e2486a]" />
+            <p className="flex flex-col">
+              <span className="font-display text-[1.35rem] leading-tight font-bold tracking-[0.01em] text-[#0b2545] sm:text-[1.7rem] dark:text-ink">
+                {t.hero.tagline}
+              </span>
+              <span className="mt-1 text-[1.05rem] font-medium text-ink-soft sm:text-[1.2rem]">{t.hero.taglineSub}</span>
+            </p>
+          </div>
 
           {/* The three key points: three equal tiles in one row at every width,
               solid fruit colours with navy text, icon in a white circle and the bold

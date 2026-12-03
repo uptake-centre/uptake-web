@@ -1,17 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Noto_Sans_Bengali } from "next/font/google";
+import { Baloo_Da_2, Noto_Sans_Bengali } from "next/font/google";
 import "../globals.css";
 import { DEFAULT_LANG, getDict, isLang, LANGS } from "@/content";
 import { BRAND, SITE_URL } from "@/lib/site";
 import { organizationJsonLd } from "@/lib/seo";
 import Analytics from "@/components/layout/Analytics";
 
-// One variable font for headings and body, Bangla and Latin.
-const noto = Noto_Sans_Bengali({
+// Bangla and Latin: Noto Sans Bengali for body text, and Baloo Da 2
+// (rounded, friendly) for headings (Faysal, 2026-12-03).
+const body = Noto_Sans_Bengali({
   subsets: ["bengali", "latin"],
   weight: "variable",
   variable: "--font-body",
+  display: "swap",
+});
+const heading = Baloo_Da_2({
+  subsets: ["bengali", "latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-heading",
   display: "swap",
 });
 
@@ -64,7 +71,7 @@ export default async function RootLayout({
   if (!isLang(lang)) notFound();
 
   return (
-    <html lang={lang} className={noto.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={lang} className={`${body.variable} ${heading.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Light is the default. Apply a saved dark choice before first paint. */}
         <script

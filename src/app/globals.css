@@ -22,8 +22,8 @@
 */
 
 @theme {
-  --font-sans: var(--font-body), "Noto Sans Bengali", system-ui, sans-serif;
-  --font-display: var(--font-body), "Noto Sans Bengali", system-ui, sans-serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), system-ui, sans-serif;
 
   --color-page: var(--page);
   --color-surface: var(--surface);
