@@ -20,6 +20,9 @@ export type Dict = {
   offerBar: { text: string; cta: string };
   hero: {
     eyebrow: string;
+    titleLines: [string, string, string];
+    tagline: string;
+    taglineSub: string;
     title: string;
     subtitle: string;
     primary: string;

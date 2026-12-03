@@ -1,101 +1,141 @@
 import Image from "next/image";
-import { CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
-import FruitShapes from "@/components/ui/FruitShapes";
-import Doodles, { Wave } from "@/components/ui/Doodles";
+import { CertificateIcon, ChatsCircleIcon, GraduationCapIcon, PuzzlePieceIcon } from "@phosphor-icons/react/ssr";
 import { BlurText } from "@/components/motion/blur-text";
 import type { Dict } from "@/content";
-import { REGISTER_URL, waLink } from "@/lib/site";
 import { tone } from "@/lib/tones";
 
 const POINT_ICONS = [CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon];
+// Each line steps further right with a small tilt, so the headline reads
+// playful rather than strictly aligned (Faysal, 2026-12-03).
+const LINE_STYLES = [
+  "text-[#0b2545] dark:text-ink",
+  "ml-[0.7em] -rotate-[1.5deg] text-[#1a9dba] dark:text-[#4cc8e6]",
+  "ml-[1.6em] rotate-[1deg] text-[#e2486a] dark:text-[#ff8fa3]",
+];
 
+// Hero (Faysal, 2026-12-03, from a kids' school reference): copy on the left
+// (headline, then the three key points as tiles; the free class and
+// register buttons live in the header, Faysal 2026-12-03), and on the right a photo of a boy inside a rounded cyan card,
+// with a deep navy offset shape behind it and a mango dot grid.
 export default function Hero({ t }: { t: Dict }) {
-  // A solid cyan band with white doodles and a wavy bottom edge (idea from a
-  // kids' centre Faysal liked, 2026-12-02). Cyan with dark ink is the same in
-  // both themes: on-accent on accent is 7.8:1.
   return (
-    <section className="relative bg-accent text-on-accent">
-      <Doodles className="text-white/45" />
-      <div className="container-page relative grid grid-cols-1 items-center gap-12 pt-10 pb-12 md:pt-16 md:pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20">
-      <div className="relative min-w-0">
-        <FruitShapes />
-        <p className="relative flex w-fit rounded-full bg-white px-3.5 py-1 text-sm font-bold text-on-accent shadow-[0_3px_0_rgb(4_22_28/0.25)]">
-          {t.hero.eyebrow}
-        </p>
-        {/* On phones the Cambridge badge sits up top, right under the eyebrow. */}
-        <CambridgeBadge className="relative mt-5 flex lg:hidden" />
-        <BlurText
-          as="h1"
-          trigger="mount"
-          text={t.hero.title}
-          stagger={0.06}
-          className="relative mt-4 font-display text-[1.85rem] leading-[1.25] min-[400px]:text-[2.25rem] min-[400px]:leading-[1.2] font-bold tracking-[-0.015em] text-on-accent text-balance sm:text-5xl lg:text-[3.4rem] lg:leading-[1.12]"
-        />
-        <p className="lead relative mt-6 !text-on-accent">{t.hero.subtitle}</p>
-        <div className="relative mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="btn bg-on-accent text-white shadow-[0_4px_0_rgb(4_22_28/0.3)] hover:bg-[#071a33]">
-            <WhatsappLogoIcon weight="fill" className="size-5" />
-            {t.hero.primary}
-          </a>
-          <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn bg-white text-on-accent shadow-[0_4px_0_rgb(4_22_28/0.25)] hover:bg-white/90">
-            {t.hero.secondary}
-          </a>
-        </div>
-      </div>
+    <section className="relative overflow-hidden">
+      <div className="container-page relative grid max-w-[1360px] grid-cols-1 items-center gap-10 pt-8 pb-10 md:pt-14 md:pb-16 lg:grid-cols-[1.3fr_1fr] lg:gap-12 lg:pt-16 lg:pb-20">
+        <div className="relative min-w-0">
+          {/* Headline and info card share a fit-width box, so the card centres
+              under the headline (Faysal, 2026-12-03). */}
+          <div className="w-fit max-w-full">
+            {/* Headline in three coloured lines (Faysal, 2026-12-03, idea from a
+                kids' centre hero): navy, teal, strawberry. All pass AA for large text. */}
+            <h1 aria-label={t.hero.title} className="font-display text-[2.15rem] leading-[1.22] font-extrabold tracking-[-0.015em] min-[400px]:text-[2.5rem] sm:text-[3.4rem] lg:text-[4rem] lg:leading-[1.16] xl:text-[4.4rem]">
+              {t.hero.titleLines.map((line, i) => (
+                <BlurText
+                  key={line}
+                  as="span"
+                  trigger="mount"
+                  text={line}
+                  delay={i * 0.18}
+                  stagger={0.06}
+                  className={`block w-fit origin-left ${LINE_STYLES[i]}`}
+                />
+              ))}
+            </h1>
 
-      {/* Hero asset: the Cambridge banner and Uptake's three key points.
-          The campus map lives in its own section lower on the page. */}
-      <div className="relative grid gap-4 sm:gap-5">
-        <CambridgeBadge className="hidden lg:flex" />
-        {/* The three key points, each its own solid fruit-colour tile. */}
-        <ul className="grid gap-3 sm:gap-4">
-          {t.hero.points.map((p, i) => {
-            const Icon = POINT_ICONS[i];
-            return (
-              <li
-                key={p.title}
-                className={`flex items-center gap-4 rounded-panel bg-tone-solid px-5 py-5 text-on-tone shadow-[0_5px_0_rgb(4_22_28/0.18)] sm:gap-5 sm:px-6 sm:py-6 ${tone(i)}`}
-              >
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-on-tone text-tone-solid sm:size-14">
-                  <Icon weight="fill" className="size-6 sm:size-7" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-display text-[1.05rem] leading-snug font-bold sm:text-lg">{p.title}</span>
-                  <span className="mt-1 block text-[0.92rem] leading-snug opacity-90 sm:text-[0.98rem]">{p.text}</span>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+            {/* Programme name and age range under the headline (client, 2026-12-03):
+                one white card, a cap icon, the programme name and the ages after a divider. */}
+            <div className="mx-auto mt-6 flex w-fit max-w-full items-center gap-3.5 rounded-panel border border-line bg-surface py-2.5 pr-5 pl-2.5 shadow-[0_6px_20px_rgb(11_37_69/0.08)] sm:mt-8 sm:gap-4 sm:py-3 sm:pr-6 sm:pl-3">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-[#0b2545] sm:size-12">
+                <GraduationCapIcon weight="fill" className="size-6 sm:size-7" />
+              </span>
+              <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-4">
+                <span className="text-[1.05rem] leading-snug font-bold text-ink sm:text-[1.2rem]">{t.hero.tagline}</span>
+                <span aria-hidden className="hidden h-6 w-px bg-line sm:block" />
+                <span className="text-[0.95rem] leading-snug font-medium text-ink-soft sm:text-[1.05rem]">{t.hero.taglineSub}</span>
+              </span>
+            </div>
+          </div>
+
+          {/* The three key points: three equal tiles in one row at every width,
+              white tiles with a fruit-colour border and icon circle, dark text for
+              contrast, no drop shadow (Faysal, 2026-12-03). */}
+          <ul className="relative mt-8 grid max-w-[720px] grid-cols-3 gap-2.5 sm:mt-10 sm:gap-4">
+            {t.hero.points.map((p, i) => {
+              const Icon = POINT_ICONS[i];
+              return (
+                <li
+                  key={p.title}
+                  className={`flex flex-col items-center gap-2.5 rounded-panel border-2 border-tone bg-surface px-2 py-4 text-center text-ink sm:items-start sm:gap-3 sm:px-5 sm:py-5 sm:text-left ${tone(i)}`}
+                >
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-tone-solid text-on-tone sm:size-12">
+                    <Icon weight="fill" className="size-6 sm:size-7" />
+                  </span>
+                  <span className="font-display text-[0.92rem] leading-snug font-extrabold min-[400px]:text-[0.98rem] sm:text-[1.12rem]">
+                    {p.title}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <HeroPhoto />
       </div>
-      </div>
-      <Wave className="-mb-px text-page" />
     </section>
   );
 }
 
-// Cambridge badge: a compact white pill, since Cambridge's logo artwork expects
-// a white ground. Shown under the eyebrow on phones and above the points on desktop.
-function CambridgeBadge({ className = "" }: { className?: string }) {
+// Shapes are drawn in a 500 x 600 box. The cyan card has a slanted bottom
+// edge that rises to the right; the navy shape sits behind, offset right and down.
+const CARD =
+  "M44 0 H366 Q410 0 410 44 V432 Q410 470 372 477 L42 540 Q0 548 0 506 V44 Q0 0 44 0 Z";
+const BACK = "M150 70 H432 Q476 70 476 114 V532 Q476 576 432 576 H150 Q106 576 106 532 V114 Q106 70 150 70 Z";
+
+function HeroPhoto() {
   return (
-    <div className={`w-fit items-center gap-4 rounded-panel bg-white px-5 py-3 shadow-[0_5px_0_rgb(4_22_28/0.18)] sm:gap-5 sm:px-6 sm:py-3.5 ${className}`}>
-      <Image
-        src="/images/cambridge-english-qualifications.webp"
-        alt="We prepare for Cambridge English Qualifications"
-        width={1078}
-        height={450}
-        priority
-        className="h-10 w-auto sm:h-12"
-      />
-      <span aria-hidden className="h-10 w-px bg-[#e5e5e5] sm:h-12" />
-      <Image
-        src="/images/cambridge-assessment-english.png"
-        alt="Cambridge Assessment English"
-        width={1009}
-        height={1385}
-        priority
-        className="h-12 w-auto sm:h-14"
-      />
+    <div className="relative order-first mx-auto mb-6 w-full max-w-[300px] lg:mb-0 sm:max-w-[400px] lg:order-none lg:mr-0 lg:max-w-[470px]">
+      {/* Mango dot grid, bottom right, behind everything. */}
+      <svg aria-hidden viewBox="0 0 120 120" className="absolute -right-3 -bottom-4 w-[28%] text-mango sm:-right-6 sm:-bottom-6">
+        {Array.from({ length: 25 }, (_, i) => (
+          <circle key={i} cx={12 + (i % 5) * 24} cy={12 + Math.floor(i / 5) * 24} r="4" fill="currentColor" />
+        ))}
+      </svg>
+
+      <svg viewBox="0 0 500 600" role="img" aria-label="A smiling schoolboy with a backpack and books" className="relative block h-auto w-full">
+        <defs>
+          <clipPath id="hero-card">
+            <path d={CARD} />
+          </clipPath>
+        </defs>
+        <path d={BACK} className="fill-[#0b2545] dark:fill-[#24406b]" />
+        {/* A page-coloured outline keeps a gap between the card and the navy shape. */}
+        <path d={CARD} fill="var(--accent)" stroke="var(--page)" strokeWidth="18" paintOrder="stroke" />
+        <g clipPath="url(#hero-card)">
+          <circle cx="330" cy="120" r="150" fill="#ffffff" opacity="0.14" />
+          <image href="/images/hero-boy.webp" x="52" y="30" width="300" height="802" preserveAspectRatio="xMidYMin meet" />
+        </g>
+      </svg>
+
+      {/* Cambridge badge: large and prominent on the card's lower left corner
+          (client asked for it to stand out, 2026-12-03). */}
+      <div className="absolute -bottom-6 -left-3 flex items-center gap-4 rounded-panel bg-white px-5 py-3.5 shadow-[0_10px_30px_rgb(11_37_69/0.22)] ring-4 ring-[#22b8d6]/25 sm:-bottom-8 sm:-left-8 sm:gap-6 sm:px-7 sm:py-5">
+        <Image
+          src="/images/cambridge-english-qualifications.webp"
+          alt="We prepare for Cambridge English Qualifications"
+          width={1078}
+          height={450}
+          priority
+          className="h-12 w-auto sm:h-[4.5rem]"
+        />
+        <span aria-hidden className="h-12 w-px bg-[#e5e5e5] sm:h-[4.5rem]" />
+        <Image
+          src="/images/cambridge-assessment-english.png"
+          alt="Cambridge Assessment English"
+          width={1009}
+          height={1385}
+          priority
+          className="h-16 w-auto sm:h-24"
+        />
+      </div>
     </div>
   );
 }
