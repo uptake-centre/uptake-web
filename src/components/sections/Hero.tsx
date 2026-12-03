@@ -42,15 +42,16 @@ export default function Hero({ t }: { t: Dict }) {
             </h1>
 
             {/* Programme name and age range under the headline (client, 2026-12-03):
-                one white card, a cap icon, the programme name and the ages after a divider. */}
-            <div className="mx-auto mt-6 flex w-fit max-w-full items-center gap-3.5 rounded-panel border border-line bg-surface py-2.5 pr-5 pl-2.5 shadow-[0_6px_20px_rgb(11_37_69/0.08)] sm:mt-8 sm:gap-4 sm:py-3 sm:pr-6 sm:pl-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-[#0b2545] sm:size-12">
-                <GraduationCapIcon weight="fill" className="size-6 sm:size-7" />
+                one slim white card (one line from sm up, two tight lines on phones), a cap icon, the programme name and the
+              ages after a divider (kept low, Faysal 2026-12-03). */}
+            <div className="mx-auto mt-4 flex w-fit max-w-full items-center gap-2.5 rounded-2xl border border-line bg-surface py-1.5 pr-4 pl-1.5 sm:rounded-full shadow-[0_4px_14px_rgb(11_37_69/0.07)] sm:mt-5 sm:gap-3 sm:pr-5">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-[#0b2545] sm:size-9">
+                <GraduationCapIcon weight="fill" className="size-[1.1rem] sm:size-5" />
               </span>
-              <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-4">
-                <span className="text-[1.05rem] leading-snug font-bold text-ink sm:text-[1.2rem]">{t.hero.tagline}</span>
-                <span aria-hidden className="hidden h-6 w-px bg-line sm:block" />
-                <span className="text-[0.95rem] leading-snug font-medium text-ink-soft sm:text-[1.05rem]">{t.hero.taglineSub}</span>
+              <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-3">
+                <span className="text-[0.92rem] leading-tight font-bold whitespace-nowrap text-ink sm:text-[1.05rem]">{t.hero.tagline}</span>
+                <span aria-hidden className="hidden h-5 w-px shrink-0 bg-line sm:block" />
+                <span className="text-[0.8rem] leading-tight font-medium whitespace-nowrap text-ink-soft sm:text-[0.98rem]">{t.hero.taglineSub}</span>
               </span>
             </div>
           </div>
@@ -117,23 +118,37 @@ function HeroPhoto() {
 
       {/* Cambridge badge: large and prominent on the card's lower left corner
           (client asked for it to stand out, 2026-12-03). */}
-      <div className="absolute -bottom-6 -left-3 flex items-center gap-4 rounded-panel bg-white px-5 py-3.5 shadow-[0_10px_30px_rgb(11_37_69/0.22)] ring-4 ring-[#22b8d6]/25 sm:-bottom-8 sm:-left-8 sm:gap-6 sm:px-7 sm:py-5">
+      <div className="absolute -bottom-6 -left-3 flex items-center gap-4 py-3.5 pr-5 pl-10 drop-shadow-[0_10px_18px_rgb(11_37_69/0.2)] sm:-bottom-8 sm:-left-8 sm:gap-6 sm:py-5 sm:pr-7 sm:pl-14">
+        {/* The badge's own outline has a triangle notch cut into its left edge, so
+            it reads like a tag pointing at Cambridge (Faysal, 2026-12-03). Drawn as
+            an SVG that stretches with the badge; the stroke keeps 3px at any size. */}
+        <svg aria-hidden viewBox="0 0 360 120" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+          <path
+            d="M20 1.5 H340 Q358.5 1.5 358.5 20 V100 Q358.5 118.5 340 118.5 H20 Q4 118.5 9 104 L30 60 L9 16 Q4 1.5 20 1.5 Z"
+            fill="#ffffff"
+            stroke="#22b8d6"
+            strokeOpacity="0.45"
+            strokeWidth="3"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
         <Image
           src="/images/cambridge-english-qualifications.webp"
           alt="We prepare for Cambridge English Qualifications"
           width={1078}
           height={450}
           priority
-          className="h-12 w-auto sm:h-[4.5rem]"
+          className="relative h-12 w-auto sm:h-[4.5rem]"
         />
-        <span aria-hidden className="h-12 w-px bg-[#e5e5e5] sm:h-[4.5rem]" />
+        <span aria-hidden className="relative h-12 w-px bg-[#e5e5e5] sm:h-[4.5rem]" />
         <Image
           src="/images/cambridge-assessment-english.png"
           alt="Cambridge Assessment English"
           width={1009}
           height={1385}
           priority
-          className="h-16 w-auto sm:h-24"
+          className="relative h-16 w-auto sm:h-24"
         />
       </div>
     </div>
