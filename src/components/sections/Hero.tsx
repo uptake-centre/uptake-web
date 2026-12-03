@@ -40,7 +40,7 @@ export default function Hero({ t }: { t: Dict }) {
 
           {/* Programme name and age range under the headline (client, 2026-12-03):
               one white card, a cap icon, the programme name and the ages after a divider. */}
-          <div className="mt-6 inline-flex max-w-full items-center gap-3.5 rounded-panel border border-line bg-surface py-2.5 pr-5 pl-2.5 shadow-[0_6px_20px_rgb(11_37_69/0.08)] sm:mt-8 sm:gap-4 sm:py-3 sm:pr-6 sm:pl-3">
+          <div className="mx-auto mt-6 flex w-fit max-w-full items-center gap-3.5 rounded-panel border border-line bg-surface py-2.5 pr-5 pl-2.5 shadow-[0_6px_20px_rgb(11_37_69/0.08)] sm:mt-8 sm:gap-4 sm:py-3 sm:pr-6 sm:pl-3 lg:mx-0">
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-[#0b2545] sm:size-12">
               <GraduationCapIcon weight="fill" className="size-6 sm:size-7" />
             </span>
@@ -68,12 +68,6 @@ export default function Hero({ t }: { t: Dict }) {
                   <span className="font-display text-[0.92rem] leading-snug font-extrabold min-[400px]:text-[0.98rem] sm:text-[1.12rem]">
                     {p.title}
                   </span>
-                  {/* The second point also carries the age range. */}
-                  {i === 1 && (
-                    <span className="rounded-full bg-[#0b2545] px-3 py-0.5 text-[0.85rem] font-bold text-white sm:text-[0.95rem]">
-                      {t.hero.ages}
-                    </span>
-                  )}
                 </li>
               );
             })}
