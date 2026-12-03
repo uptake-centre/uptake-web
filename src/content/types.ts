@@ -46,7 +46,7 @@ export type Dict = {
     items: { title: string; text: string; why?: string }[];
     cta: string;
   };
-  resources: { title: string; body: string; body2: string; loop: string[] };
+  resources: { title: string; body: string; strandsTitle: string; strands: string[]; strandsNote: string; loop: string[] };
   teachers: {
     title: string;
     credentialsTitle: string;

@@ -109,7 +109,9 @@ const en: Dict = {
   resources: {
     title: "Original Cambridge books. Proven materials.",
     body: "Research-based Cambridge materials used around the world, international books and resources, and our own materials.",
-    body2: "Every course is built on five strands: Listening, Speaking, Reading, Writing and Use of English (grammar, vocabulary and sentence structure).",
+    strandsTitle: "Every course is built on five strands:",
+    strands: ["Listening", "Speaking", "Reading", "Writing", "Use of English"],
+    strandsNote: "Use of English covers grammar, vocabulary and sentence structure.",
     loop: ["Speak", "Project", "Present", "Feedback", "Use again"],
   },
   teachers: {

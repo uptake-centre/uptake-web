@@ -110,7 +110,9 @@ const bn: Dict = {
   resources: {
     title: "অরিজিনাল Cambridge বই। প্রমাণিত উপকরণ।",
     body: "বিশ্বজুড়ে ব্যবহৃত গবেষণাভিত্তিক Cambridge ম্যাটেরিয়াল, ইন্টারন্যাশনাল বুকস ও রিসোর্স, এবং আমাদের নিজস্ব ম্যাটেরিয়ালস।",
-    body2: "প্রতিটি কোর্স পাঁচটি ভিত্তির উপর গড়া: Listening, Speaking, Reading, Writing এবং Use of English (grammar, vocabulary ও sentence structure)।",
+    strandsTitle: "প্রতিটি কোর্স পাঁচটি ভিত্তির উপর গড়া:",
+    strands: ["Listening", "Speaking", "Reading", "Writing", "Use of English"],
+    strandsNote: "Use of English মানে grammar, vocabulary ও sentence structure।",
     loop: ["Speak", "Project", "Present", "Feedback", "Use again"],
   },
   teachers: {
