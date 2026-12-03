@@ -118,29 +118,37 @@ function HeroPhoto() {
 
       {/* Cambridge badge: large and prominent on the card's lower left corner
           (client asked for it to stand out, 2026-12-03). */}
-      <div className="absolute -bottom-6 -left-3 flex items-center gap-4 rounded-panel bg-white px-5 py-3.5 shadow-[0_10px_30px_rgb(11_37_69/0.22)] ring-4 ring-[#22b8d6]/25 sm:-bottom-8 sm:-left-8 sm:gap-6 sm:px-7 sm:py-5">
-        {/* Cyan triangle on the badge's left edge, pointing out like a tag, to pull
-            the eye to Cambridge (Faysal, 2026-12-03). */}
-        <span
-          aria-hidden
-          className="absolute top-1/2 right-full -mr-1 h-0 w-0 -translate-y-1/2 border-y-[14px] border-r-[18px] border-y-transparent border-r-accent sm:border-y-[20px] sm:border-r-[26px]"
-        />
+      <div className="absolute -bottom-6 -left-3 flex items-center gap-4 py-3.5 pr-5 pl-10 drop-shadow-[0_10px_18px_rgb(11_37_69/0.2)] sm:-bottom-8 sm:-left-8 sm:gap-6 sm:py-5 sm:pr-7 sm:pl-14">
+        {/* The badge's own outline has a triangle notch cut into its left edge, so
+            it reads like a tag pointing at Cambridge (Faysal, 2026-12-03). Drawn as
+            an SVG that stretches with the badge; the stroke keeps 3px at any size. */}
+        <svg aria-hidden viewBox="0 0 360 120" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+          <path
+            d="M20 1.5 H340 Q358.5 1.5 358.5 20 V100 Q358.5 118.5 340 118.5 H20 Q4 118.5 9 104 L30 60 L9 16 Q4 1.5 20 1.5 Z"
+            fill="#ffffff"
+            stroke="#22b8d6"
+            strokeOpacity="0.45"
+            strokeWidth="3"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
         <Image
           src="/images/cambridge-english-qualifications.webp"
           alt="We prepare for Cambridge English Qualifications"
           width={1078}
           height={450}
           priority
-          className="h-12 w-auto sm:h-[4.5rem]"
+          className="relative h-12 w-auto sm:h-[4.5rem]"
         />
-        <span aria-hidden className="h-12 w-px bg-[#e5e5e5] sm:h-[4.5rem]" />
+        <span aria-hidden className="relative h-12 w-px bg-[#e5e5e5] sm:h-[4.5rem]" />
         <Image
           src="/images/cambridge-assessment-english.png"
           alt="Cambridge Assessment English"
           width={1009}
           height={1385}
           priority
-          className="h-16 w-auto sm:h-24"
+          className="relative h-16 w-auto sm:h-24"
         />
       </div>
     </div>
