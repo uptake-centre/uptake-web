@@ -1,44 +1,31 @@
 import Image from "next/image";
-import { CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon, WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
+import { CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon } from "@phosphor-icons/react/ssr";
 import { BlurText } from "@/components/motion/blur-text";
 import type { Dict } from "@/content";
-import { REGISTER_URL, waLink } from "@/lib/site";
 import { tone } from "@/lib/tones";
 
 const POINT_ICONS = [CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon];
 
 // Hero (Faysal, 2026-12-03, from a kids' school reference): copy on the left
-// (eyebrow badge, headline, intro, buttons, then the three key points as a
-// chip row), and on the right a photo of a boy inside a rounded cyan card,
+// (headline, then the three key points as tiles; the free class and
+// register buttons live in the header, Faysal 2026-12-03), and on the right a photo of a boy inside a rounded cyan card,
 // with a deep navy offset shape behind it and a mango dot grid.
 export default function Hero({ t }: { t: Dict }) {
   return (
     <section className="relative overflow-hidden">
       <div className="container-page relative grid grid-cols-1 items-center gap-10 pt-8 pb-10 md:pt-14 md:pb-16 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pt-16 lg:pb-20">
         <div className="relative min-w-0">
-          <p className="flex w-fit rounded-full bg-mango-soft px-3.5 py-1 text-sm font-bold text-[var(--mango-ink)]">
-            {t.hero.eyebrow}
-          </p>
           <BlurText
             as="h1"
             trigger="mount"
             text={t.hero.title}
             stagger={0.06}
-            className="relative mt-5 font-display text-[1.85rem] leading-[1.25] min-[400px]:text-[2.25rem] min-[400px]:leading-[1.2] font-bold tracking-[-0.015em] text-ink text-balance sm:text-5xl lg:text-[3.3rem] lg:leading-[1.14]"
+            className="relative font-display text-[1.85rem] leading-[1.25] min-[400px]:text-[2.25rem] min-[400px]:leading-[1.2] font-bold tracking-[-0.015em] text-ink text-balance sm:text-5xl lg:text-[3.3rem] lg:leading-[1.14]"
           />
-          <div className="relative mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
-            <a href={waLink(t.wa.levelCheck)} target="_blank" rel="noopener" className="btn btn-primary shadow-[0_4px_0_var(--accent-strong)]">
-              <WhatsappLogoIcon weight="fill" className="size-5" />
-              {t.hero.primary}
-            </a>
-            <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn btn-secondary bg-surface">
-              {t.hero.secondary}
-            </a>
-          </div>
 
           {/* The three key points: three equal tiles in one row at every width,
               icon on top and the bold title only (Faysal, 2026-12-03). */}
-          <ul className="relative mt-8 grid grid-cols-3 gap-2.5 sm:mt-10 sm:gap-4">
+          <ul className="relative mt-7 grid grid-cols-3 gap-2.5 sm:mt-10 sm:gap-4">
             {t.hero.points.map((p, i) => {
               const Icon = POINT_ICONS[i];
               return (
@@ -52,6 +39,12 @@ export default function Hero({ t }: { t: Dict }) {
                   <span className="font-display text-[0.8rem] leading-snug font-bold text-ink min-[400px]:text-[0.86rem] sm:text-[0.98rem]">
                     {p.title}
                   </span>
+                  {/* The second point also carries the age range. */}
+                  {i === 1 && (
+                    <span className="rounded-full bg-tone-solid px-2.5 py-0.5 text-[0.78rem] font-bold text-on-tone sm:text-[0.85rem]">
+                      {t.hero.ages}
+                    </span>
+                  )}
                 </li>
               );
             })}
