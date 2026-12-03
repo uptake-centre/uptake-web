@@ -5,10 +5,12 @@ import type { Dict } from "@/content";
 import { tone } from "@/lib/tones";
 
 const POINT_ICONS = [CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon];
-const LINE_COLORS = [
+// Each line steps further right with a small tilt, so the headline reads
+// playful rather than strictly aligned (Faysal, 2026-12-03).
+const LINE_STYLES = [
   "text-[#0b2545] dark:text-ink",
-  "text-[#1a9dba] dark:text-[#4cc8e6]",
-  "relative w-fit text-[#e2486a] dark:text-[#ff8fa3]",
+  "ml-[0.7em] -rotate-[1.5deg] text-[#1a9dba] dark:text-[#4cc8e6]",
+  "ml-[1.6em] rotate-[1deg] text-[#e2486a] dark:text-[#ff8fa3]",
 ];
 
 // Hero (Faysal, 2026-12-03, from a kids' school reference): copy on the left
@@ -31,30 +33,31 @@ export default function Hero({ t }: { t: Dict }) {
                 text={line}
                 delay={i * 0.18}
                 stagger={0.06}
-                className={`block ${LINE_COLORS[i]}`}
+                className={`block w-fit origin-left ${LINE_STYLES[i]}`}
               />
             ))}
           </h1>
 
           {/* The three key points: three equal tiles in one row at every width,
-              icon on top and the bold title only (Faysal, 2026-12-03). */}
+              solid fruit colours with navy text, icon in a white circle and the bold
+              title only (Faysal, 2026-12-03). */}
           <ul className="relative mt-8 grid max-w-[720px] grid-cols-3 gap-2.5 sm:mt-10 sm:gap-4">
             {t.hero.points.map((p, i) => {
               const Icon = POINT_ICONS[i];
               return (
                 <li
                   key={p.title}
-                  className={`flex flex-col items-center gap-2.5 rounded-panel bg-tone-soft px-2 py-4 text-center sm:items-start sm:gap-3 sm:px-4 sm:py-5 sm:text-left ${tone(i)}`}
+                  className={`flex flex-col items-center gap-2.5 rounded-panel bg-tone-solid px-2 py-4 text-center text-on-tone shadow-[0_5px_0_rgb(11_37_69/0.25)] sm:items-start sm:gap-3 sm:px-5 sm:py-5 sm:text-left ${tone(i)}`}
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-tone-solid text-on-tone shadow-[0_3px_0_rgb(11_37_69/0.15)] sm:size-12">
-                    <Icon weight="fill" className="size-5 sm:size-6" />
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-[#0b2545] sm:size-12">
+                    <Icon weight="fill" className="size-6 sm:size-7" />
                   </span>
-                  <span className="font-display text-[0.8rem] leading-snug font-bold text-ink min-[400px]:text-[0.86rem] sm:text-[0.98rem]">
+                  <span className="font-display text-[0.92rem] leading-snug font-extrabold min-[400px]:text-[0.98rem] sm:text-[1.12rem]">
                     {p.title}
                   </span>
                   {/* The second point also carries the age range. */}
                   {i === 1 && (
-                    <span className="rounded-full bg-tone-solid px-2.5 py-0.5 text-[0.78rem] font-bold text-on-tone sm:text-[0.85rem]">
+                    <span className="rounded-full bg-[#0b2545] px-3 py-0.5 text-[0.85rem] font-bold text-white sm:text-[0.95rem]">
                       {t.hero.ages}
                     </span>
                   )}
