@@ -106,11 +106,6 @@ const en: Dict = {
     ],
     cta: "Register today",
   },
-  demo: {
-    title: "What is an Uptake class like?",
-    steps: ["Teacher asks", "Child answers", "Pair talk", "Group activity", "Project", "Presentation", "Praise"],
-    note: "Arranged in short 8-10 minute parts, with a 5-minute break in the middle.",
-  },
   resources: {
     title: "Original Cambridge books. Proven materials.",
     body: "Research-based Cambridge materials used around the world, international books and resources, and our own materials.",
