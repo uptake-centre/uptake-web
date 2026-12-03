@@ -5,6 +5,11 @@ import type { Dict } from "@/content";
 import { tone } from "@/lib/tones";
 
 const POINT_ICONS = [CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon];
+const LINE_COLORS = [
+  "text-[#0b2545] dark:text-ink",
+  "text-[#1a9dba] dark:text-[#4cc8e6]",
+  "relative w-fit text-[#e2486a] dark:text-[#ff8fa3]",
+];
 
 // Hero (Faysal, 2026-12-03, from a kids' school reference): copy on the left
 // (headline, then the three key points as tiles; the free class and
@@ -13,19 +18,27 @@ const POINT_ICONS = [CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon];
 export default function Hero({ t }: { t: Dict }) {
   return (
     <section className="relative overflow-hidden">
-      <div className="container-page relative grid grid-cols-1 items-center gap-10 pt-8 pb-10 md:pt-14 md:pb-16 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pt-16 lg:pb-20">
+      <div className="container-page relative grid max-w-[1360px] grid-cols-1 items-center gap-10 pt-8 pb-10 md:pt-14 md:pb-16 lg:grid-cols-[1.3fr_1fr] lg:gap-12 lg:pt-16 lg:pb-20">
         <div className="relative min-w-0">
-          <BlurText
-            as="h1"
-            trigger="mount"
-            text={t.hero.title}
-            stagger={0.06}
-            className="relative font-display text-[1.85rem] leading-[1.25] min-[400px]:text-[2.25rem] min-[400px]:leading-[1.2] font-bold tracking-[-0.015em] text-ink text-balance sm:text-5xl lg:text-[3.3rem] lg:leading-[1.14]"
-          />
+          {/* Headline in three coloured lines (Faysal, 2026-12-03, idea from a
+              kids' centre hero): navy, teal, strawberry. All pass AA for large text. */}
+          <h1 aria-label={t.hero.title} className="font-display text-[2.15rem] leading-[1.22] font-extrabold tracking-[-0.015em] min-[400px]:text-[2.5rem] sm:text-[3.4rem] lg:text-[4rem] lg:leading-[1.16] xl:text-[4.4rem]">
+            {t.hero.titleLines.map((line, i) => (
+              <BlurText
+                key={line}
+                as="span"
+                trigger="mount"
+                text={line}
+                delay={i * 0.18}
+                stagger={0.06}
+                className={`block ${LINE_COLORS[i]}`}
+              />
+            ))}
+          </h1>
 
           {/* The three key points: three equal tiles in one row at every width,
               icon on top and the bold title only (Faysal, 2026-12-03). */}
-          <ul className="relative mt-7 grid grid-cols-3 gap-2.5 sm:mt-10 sm:gap-4">
+          <ul className="relative mt-8 grid max-w-[720px] grid-cols-3 gap-2.5 sm:mt-10 sm:gap-4">
             {t.hero.points.map((p, i) => {
               const Icon = POINT_ICONS[i];
               return (
