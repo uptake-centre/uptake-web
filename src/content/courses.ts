@@ -15,7 +15,7 @@ export const COURSE = {
   facts: [
     { label: "Classes per week", value: "3" },
     { label: "Each class", value: "1.5 hours" },
-    { label: "Students per batch", value: "Max 16" },
+    { label: "Students per batch", value: "Max 20" },
     { label: "Ages", value: "6-12" },
     { label: "Courses", value: "4 (Foundation to Flyers)" },
     { label: "Where", value: "Aftabnagar campus or online" },
