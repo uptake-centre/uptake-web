@@ -39,7 +39,7 @@ const en: Dict = {
     videoSoon: "Sample class video coming soon",
     points: [
       { title: "Internationally recognised Cambridge English certificate", text: "Certified teachers and a recognised certificate" },
-      { title: "Speaking in every class", text: "Max 16 students per batch, so everyone speaks" },
+      { title: "Speaking in every class", text: "Max 20 students per batch, so everyone speaks" },
       { title: "Project-based learning", text: "Projects, group activities and presentations under direct supervision" },
     ],
     map: { title: "Aftabnagar campus", address: "House 13, Main Road, Block G, Aftabnagar, Dhaka", open: "Open in Google Maps" },
@@ -49,7 +49,7 @@ const en: Dict = {
     body: "Classes in person at our Aftabnagar campus, or online from anywhere in the country.",
   },
   trust: [
-    { title: "Max 16 students", text: "Per batch, so everyone speaks" },
+    { title: "Max 20 students", text: "Per batch, so everyone speaks" },
     { title: "3 days a week", text: "1.5 hours per class" },
     { title: "4 courses", text: "From zero to a confident speaker" },
     { title: "Cambridge English", text: "Recognised certificate and certified teachers" },
@@ -245,7 +245,7 @@ const en: Dict = {
     ],
   },
   finalCta: {
-    title: "Only 16 seats per batch. Book your child's seat today.",
+    title: "Only 20 seats per batch. Book your child's seat today.",
     primary: "Message on WhatsApp",
     secondary: "Register today",
   },
