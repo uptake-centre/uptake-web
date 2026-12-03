@@ -5,12 +5,12 @@ import type { Dict } from "@/content";
 import { tone } from "@/lib/tones";
 
 const POINT_ICONS = [CertificateIcon, ChatsCircleIcon, PuzzlePieceIcon];
-// Each line steps further right with a small tilt, so the headline reads
-// playful rather than strictly aligned (Faysal, 2026-12-03).
+// The three lines are centred, each with a small tilt so the headline still
+// reads playful (Faysal, 2026-12-03: centred instead of stepping right).
 const LINE_STYLES = [
   "text-[#0b2545] dark:text-ink",
-  "ml-[0.7em] -rotate-[1.5deg] text-[#1a9dba] dark:text-[#4cc8e6]",
-  "ml-[1.1em] rotate-[1deg] sm:ml-[1.6em] text-[#e2486a] dark:text-[#ff8fa3]",
+  "-rotate-[1.5deg] text-[#1a9dba] dark:text-[#4cc8e6]",
+  "rotate-[1deg] text-[#e2486a] dark:text-[#ff8fa3]",
 ];
 
 // Hero (Faysal, 2026-12-03, from a kids' school reference): copy on the left
@@ -24,7 +24,7 @@ export default function Hero({ t }: { t: Dict }) {
         <div className="relative min-w-0">
           {/* Headline and info card share a fit-width box, so the card centres
               under the headline (Faysal, 2026-12-03). */}
-          <div className="w-fit max-w-full">
+          <div className="mx-auto w-fit max-w-full lg:mx-0">
             {/* Headline in three coloured lines (Faysal, 2026-12-03, idea from a
                 kids' centre hero): navy, teal, strawberry. All pass AA for large text.
                 On phones the size scales with the screen width so the longest line
@@ -38,7 +38,7 @@ export default function Hero({ t }: { t: Dict }) {
                   text={line}
                   delay={i * 0.18}
                   stagger={0.06}
-                  className={`block w-fit origin-left ${LINE_STYLES[i]}`}
+                  className={`mx-auto block w-fit origin-center ${LINE_STYLES[i]}`}
                 />
               ))}
             </h1>
@@ -50,7 +50,7 @@ export default function Hero({ t }: { t: Dict }) {
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-[#0b2545] sm:size-9">
                 <GraduationCapIcon weight="fill" className="size-[1.1rem] sm:size-5" />
               </span>
-              <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-3">
+              <span className="flex min-w-0 flex-col items-center text-center sm:flex-row sm:gap-3">
                 <span className="text-[0.92rem] leading-tight font-bold whitespace-nowrap text-ink sm:text-[1.05rem]">{t.hero.tagline}</span>
                 <span aria-hidden className="hidden h-5 w-px shrink-0 bg-line sm:block" />
                 <span className="text-[0.8rem] leading-tight font-medium whitespace-nowrap text-ink-soft sm:text-[0.98rem]">{t.hero.taglineSub}</span>
