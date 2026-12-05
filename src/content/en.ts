@@ -149,6 +149,7 @@ const en: Dict = {
     title: "Course structure",
   },
   levels: {
+    heading: "Courses",
     title: "4 courses, from zero to a confident speaker",
     register: "Register",
     helpTitle: "Not sure which course fits? After a short level test, your child joins a batch at their own level. Starting from zero is completely fine.",
