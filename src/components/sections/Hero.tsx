@@ -20,7 +20,10 @@ const LINE_STYLES = [
 export default function Hero({ t }: { t: Dict }) {
   return (
     <section className="relative overflow-hidden">
-      <div className="container-page relative grid max-w-[1360px] grid-cols-1 items-center gap-10 pt-8 pb-10 md:pt-14 md:pb-16 lg:grid-cols-[1.3fr_1fr] lg:gap-12 lg:pt-16 lg:pb-20">
+      {/* Same 1200px container as the header, so on desktop the headline starts
+          in line with the logo and the photo ends in line with the header
+          buttons: the hero sits centred on wide screens (Faysal, 2026-12-05). */}
+      <div className="container-page relative grid grid-cols-1 items-center gap-10 pt-8 pb-10 md:pt-16 md:pb-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 lg:pt-24 lg:pb-20 xl:pt-28">
         <div className="relative min-w-0">
           {/* Headline and info card share a fit-width box, so the card centres
               under the headline (Faysal, 2026-12-03). */}
@@ -29,17 +32,20 @@ export default function Hero({ t }: { t: Dict }) {
                 kids' centre hero): navy, teal, strawberry. All pass AA for large text.
                 On phones the size scales with the screen width so the longest line
                 (about 9.7em) never wraps, down to 320px (Faysal, 2026-12-03). */}
-            <h1 aria-label={t.hero.title} className="font-display text-[clamp(1.5rem,calc(9.4vw-0.25rem),2.5rem)] leading-[1.22] font-extrabold tracking-[-0.015em] sm:text-[3.4rem] lg:text-[4rem] lg:leading-[1.16] xl:text-[4.4rem]">
+            <h1 aria-label={t.hero.title} className="font-display text-[clamp(1.5rem,calc(10.4vw-0.25rem),2.75rem)] leading-[1.2] font-extrabold tracking-[-0.015em] sm:text-[3.6rem] lg:text-[3.6rem] lg:leading-[1.14] xl:text-[4.4rem]">
+              {/* Each line has its own size (t.hero.titleScale, Faysal 2026-12-05):
+                  a smaller lead-in, then bigger words, all about 7em wide. */}
               {t.hero.titleLines.map((line, i) => (
-                <BlurText
-                  key={line}
-                  as="span"
-                  trigger="mount"
-                  text={line}
-                  delay={i * 0.18}
-                  stagger={0.06}
-                  className={`mx-auto block w-fit origin-center ${LINE_STYLES[i]}`}
-                />
+                <span key={line} className="block" style={{ fontSize: `${t.hero.titleScale[i]}em` }}>
+                  <BlurText
+                    as="span"
+                    trigger="mount"
+                    text={line}
+                    delay={i * 0.18}
+                    stagger={0.06}
+                    className={`mx-auto block w-fit origin-center ${LINE_STYLES[i]}`}
+                  />
+                </span>
               ))}
             </h1>
 
@@ -95,7 +101,7 @@ const BACK = "M150 70 H432 Q476 70 476 114 V532 Q476 576 432 576 H150 Q106 576 1
 
 function HeroPhoto() {
   return (
-    <div className="relative order-first mx-auto mb-6 w-full max-w-[300px] lg:mb-0 sm:max-w-[400px] lg:order-none lg:mr-0 lg:max-w-[470px]">
+    <div className="relative order-first mx-auto mb-6 w-full max-w-[300px] sm:max-w-[400px] lg:order-none lg:mr-0 lg:mb-0 lg:w-[380px] lg:max-w-none xl:w-[440px]">
       {/* Mango dot grid, bottom right, behind everything. */}
       <svg aria-hidden viewBox="0 0 120 120" className="absolute -right-3 -bottom-4 w-[28%] text-mango sm:-right-6 sm:-bottom-6">
         {Array.from({ length: 25 }, (_, i) => (
