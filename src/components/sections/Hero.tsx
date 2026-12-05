@@ -23,7 +23,7 @@ export default function Hero({ t }: { t: Dict }) {
       {/* Same 1200px container as the header, so on desktop the headline starts
           in line with the logo and the photo ends in line with the header
           buttons: the hero sits centred on wide screens (Faysal, 2026-12-05). */}
-      <div className="container-page relative grid grid-cols-1 items-center gap-10 pt-8 pb-10 md:pt-14 md:pb-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 lg:pt-16 lg:pb-20">
+      <div className="container-page relative grid grid-cols-1 items-center gap-10 pt-8 pb-10 md:pt-16 md:pb-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 lg:pt-24 lg:pb-20 xl:pt-28">
         <div className="relative min-w-0">
           {/* Headline and info card share a fit-width box, so the card centres
               under the headline (Faysal, 2026-12-03). */}
