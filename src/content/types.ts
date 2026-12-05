@@ -21,6 +21,8 @@ export type Dict = {
   hero: {
     eyebrow: string;
     titleLines: [string, string, string];
+    /** Size of each headline line, relative to the h1 (em), so the lines differ in size but end up about equally wide. */
+    titleScale: [number, number, number];
     tagline: string;
     taglineSub: string;
     title: string;

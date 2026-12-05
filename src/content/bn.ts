@@ -32,6 +32,7 @@ const bn: Dict = {
   hero: {
     eyebrow: "English for Young Learners, বয়স ৬-১২",
     titleLines: ["প্রতিযোগিতামূলক বিশ্বে,", "আপনার সন্তানকে", "এগিয়ে রাখতে"],
+    titleScale: [0.72, 0.95, 1.22],
     tagline: "English for Young Learners",
     taglineSub: "৬-১২ বছরের শিক্ষার্থীদের জন্য",
     title: "প্রতিযোগিতামূলক বিশ্বে, আপনার সন্তানকে এগিয়ে রাখতে",
