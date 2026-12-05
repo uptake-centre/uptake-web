@@ -32,7 +32,7 @@ export default function Hero({ t }: { t: Dict }) {
                 kids' centre hero): navy, teal, strawberry. All pass AA for large text.
                 On phones the size scales with the screen width so the longest line
                 (about 9.7em) never wraps, down to 320px (Faysal, 2026-12-03). */}
-            <h1 aria-label={t.hero.title} className="font-display text-[clamp(1.75rem,calc(12.2vw-0.25rem),3.2rem)] leading-[1.2] font-extrabold tracking-[-0.015em] sm:text-[4.2rem] lg:text-[4.2rem] lg:leading-[1.14] xl:text-[5.2rem]">
+            <h1 aria-label={t.hero.title} className="font-display text-[clamp(1.5rem,calc(10.4vw-0.25rem),2.75rem)] leading-[1.2] font-extrabold tracking-[-0.015em] sm:text-[3.6rem] lg:text-[3.6rem] lg:leading-[1.14] xl:text-[4.4rem]">
               {/* Each line has its own size (t.hero.titleScale, Faysal 2026-12-05):
                   a smaller lead-in, then bigger words, all about 7em wide. */}
               {t.hero.titleLines.map((line, i) => (
