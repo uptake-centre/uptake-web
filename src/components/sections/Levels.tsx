@@ -14,7 +14,9 @@ import { COURSE_TONES } from "@/lib/tones";
 // The four courses as cards, each with a picture, the course name and the ages
 // highlighted. Placed right after the hero. Layout (Faysal, 2026-12-02): the
 // cards matter most, so they always come first, one row of 4 on desktop and a
-// 2-column grid on mobile, with the heading and level-test box below them. Course data (level names and
+// 2-column grid on mobile, with the heading and level-test box below them.
+// A short bold "Courses" title sits above the cards (Faysal, 2026-12-05):
+// left-aligned on desktop, centred on mobile. Course data (level names and
 // details) is English only on both languages.
 // One picture per course: first letters, a sprout, a bike, a paper plane.
 // Each course also has its own Fruit Basket colour (src/lib/tones.ts).
@@ -23,10 +25,15 @@ const ICONS = [TextAaIcon, PlantIcon, BicycleIcon, PaperPlaneTiltIcon];
 export default function Levels({ t }: { t: Dict }) {
   return (
     <section id="courses" className="section container-page scroll-mt-20 max-md:pt-4 max-md:pb-12">
+      <Reveal>
+        <h2 className="mb-6 text-center font-display text-3xl font-extrabold tracking-tight text-ink md:mb-8 md:text-left md:text-4xl">
+          {t.levels.heading}
+        </h2>
+      </Reveal>
       <div className="flex flex-col gap-10 lg:gap-12">
         <div className="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
           <Reveal>
-            <h2 className="h2">{t.levels.title}</h2>
+            <h3 className="h2">{t.levels.title}</h3>
             <p className="lead mt-5">{COURSE.summary}</p>
           </Reveal>
           <Reveal delay={0.06}>

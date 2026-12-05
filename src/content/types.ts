@@ -62,6 +62,7 @@ export type Dict = {
   progress: { title: string; steps: { title: string; text: string }[] };
   course: { title: string };
   levels: {
+    heading: string;
     title: string;
     register: string;
     helpTitle: string;
