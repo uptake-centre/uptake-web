@@ -20,6 +20,8 @@ import ParentResources from "@/components/sections/ParentResources";
 import Faq from "@/components/sections/Faq";
 import CampusLocation from "@/components/sections/CampusLocation";
 import FinalCta from "@/components/sections/FinalCta";
+import PromoPopup from "@/components/layout/PromoPopup";
+import { PROMO } from "@/content/promo";
 
 // Order (Faysal, 2026-11-30, courses moved up 2026-12-02): promise, courses,
 // highlights, course facts, what they learn, why us,
@@ -54,6 +56,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </main>
       <Footer t={t} lang={lang} />
       <FloatingWhatsApp t={t} />
+      <PromoPopup promo={PROMO} lang={lang} />
     </>
   );
 }
